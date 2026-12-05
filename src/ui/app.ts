@@ -18,7 +18,7 @@ import { applyColors, setLookApplier } from './chatlook.js';
 // inputs, and runs the game clock.
 import { FONTS } from './settings.js';
 import { needWord } from '../sim/life.js';
-import { state, notify, onRender, ROOT_ID, game, saveGame, UI, toast, settings, clockMode, deviceMode, uiZoom, esc } from '../core/store.js';
+import { state, notify, onRender, ROOT_ID, game, saveGame, UI, toast, settings, clockMode, deviceMode, isTablet, uiZoom, esc } from '../core/store.js';
 import { getWorld } from '../core/world.js';
 import { installTranslator } from '../core/tr.js';
 import { ACT, INPUT } from './reg.js';
@@ -65,12 +65,14 @@ export function applyUi() {
     r.dataset.layout = u.layout || 'vn';
     r.dataset.vn = 'box';   // the visual novel shows its conversation in a box (the old no-box and subtitle styles are gone)
     r.classList.remove('hud-autohide');
-    const dev = deviceMode();
+    const dev = deviceMode(), tab = isTablet();
     if (dev) r.dataset.mobile = dev; else delete r.dataset.mobile;
-    const sc = dev === 'port' ? (u.scalePhone ?? 85) : dev === 'land' ? (u.scaleLand ?? 80) : (u.scale || 100);
+    if (tab) r.dataset.tablet = '1'; else delete r.dataset.tablet;
+    const sc = tab ? (u.scale || 100) : dev === 'port' ? (u.scalePhone ?? 85) : dev === 'land' ? (u.scaleLand ?? 80) : (u.scale || 100);
     r.style.setProperty('--mu-scale', String(sc / 100));
-    const hud = dev === 'port' ? (u.hudPhone ?? 85) : dev === 'land' ? (u.hudLand ?? 80) : 100;
+    const hud = tab ? 100 : dev === 'port' ? (u.hudPhone ?? 85) : dev === 'land' ? (u.hudLand ?? 80) : 100;
     r.style.setProperty('--mu-hud', String(hud / 100));
+    syncViewport();
     r.style.setProperty('--mu-scene-text', String((u.sceneText || 100) / 100));
     r.style.setProperty('--mu-dialog-blur', `${u.dialogBlur ?? 12}px`);
     r.style.setProperty('--mu-dlg-w', String(((u as any).dialogW ?? 100) / 100));
@@ -93,9 +95,52 @@ export function applyUi() {
     if (u.secondary) r.style.setProperty('--accent2', u.secondary); else r.style.removeProperty('--accent2');
 }
 
+function syncViewport() {
+    const r = root();
+    if (!r) return;
+    const vv = globalThis.visualViewport;
+    const h = vv?.height ? Math.round(vv.height) : 0;
+    const top = vv?.offsetTop ? Math.round(vv.offsetTop) : 0;
+    if (h > 0) r.style.setProperty('--mu-vvh', `${h}px`);
+    else r.style.removeProperty('--mu-vvh');
+    r.style.setProperty('--mu-vvtop', `${Math.max(0, top)}px`);
+    const shrink = vv && typeof window !== 'undefined' ? (window.innerHeight - vv.height) : 0;
+    const ae = typeof document !== 'undefined' ? document.activeElement as HTMLElement | null : null;
+    const isText = !!ae && !!r.contains(ae) && (
+        ae.tagName === 'TEXTAREA' || ae.isContentEditable ||
+        (ae.tagName === 'INPUT' && !/^(checkbox|radio|range|button|submit|reset|file|color|image)$/i.test((ae as HTMLInputElement).type))
+    );
+    if (r.dataset.mobile && (shrink > 110 || isText)) r.dataset.kb = '1';
+    else delete r.dataset.kb;
+}
+
 setLookApplier(() => applyUi());
-// turning the phone or resizing the window can switch between the phone and computer layouts
-for (const q of ['(max-width: 760px)', '(pointer: coarse) and (max-height: 520px)']) globalThis.matchMedia?.(q).addEventListener?.('change', () => { applyUi(); notify(); });
+// turning the phone, rotating tablet, or resizing the window can switch between layouts; visualViewport tracks soft keyboards
+const mqSync = () => {
+    const r = root();
+    const prevDev = r?.dataset.mobile ?? '', prevTab = r?.dataset.tablet === '1';
+    applyUi();
+    if (prevDev !== deviceMode() || prevTab !== isTablet()) notify();
+};
+for (const q of [
+    '(max-width: 760px)',
+    '(pointer: coarse) and (max-height: 560px) and (orientation: landscape)',
+    '(pointer: coarse) and (max-width: 960px)',
+    '(pointer: coarse) and (min-width: 761px)',
+]) globalThis.matchMedia?.(q).addEventListener?.('change', mqSync);
+globalThis.addEventListener?.('resize', mqSync);
+globalThis.visualViewport?.addEventListener?.('resize', syncViewport);
+globalThis.visualViewport?.addEventListener?.('scroll', syncViewport);
+if (typeof document !== 'undefined') {
+    document.addEventListener('focusin', (e) => {
+        syncViewport();
+        const t = e.target as HTMLElement | null;
+        if (root()?.dataset.mobile && t?.closest?.(`#${ROOT_ID}`)) {
+            setTimeout(() => t.scrollIntoView?.({ block: 'nearest', inline: 'nearest' }), 180);
+        }
+    });
+    document.addEventListener('focusout', () => setTimeout(syncViewport, 60));
+}
 const inGame = () => !!game() && (state.view === 'map' || state.view === 'scene');
 
 function body(): string {

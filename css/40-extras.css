@@ -131,24 +131,21 @@
 /* the AI response settings are one tall column in SillyTavern: two columns here */
 #mundi-root #left-nav-panel.mu-native .scrollableInner { columns: 2 420px; column-gap: 24px; }
 #mundi-root #left-nav-panel.mu-native .scrollableInner > * { break-inside: avoid; }
-#mundi-root #right-nav-panel.mu-native { min-height: 70vh !important; }
+#mundi-root #right-nav-panel.mu-native { min-height: 70vh !important; min-height: 70dvh !important; }
 
-@media (max-width: 760px) {
-    #mundi-toasts { top: 64px; right: 12px; }
-    #mundi-root .mu-lib-body.is-grid { grid-template-columns: 1fr; }
-    #mundi-root .mu-lib-list.is-grid .mu-lib-items { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    #mundi-root .mu-create { grid-template-columns: 1fr; }
-    #mundi-root .mu-crop-stage { margin: 0 auto; }
-    #mundi-root .mu-settings-layout:has(.is-native) { grid-template-columns: 1fr; }
-    #mundi-root .mu-expr-grid { grid-template-columns: repeat(3, 1fr); }
-}
+#mundi-root[data-mobile="port"] .mu-lib-body.is-grid { grid-template-columns: 1fr; }
+#mundi-root[data-mobile] .mu-lib-list.is-grid .mu-lib-items { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+#mundi-root[data-mobile] .mu-create { grid-template-columns: 1fr; }
+#mundi-root[data-mobile] .mu-crop-stage { margin: 0 auto; }
+#mundi-root[data-mobile] .mu-settings-layout:has(.is-native) { grid-template-columns: 1fr; }
+#mundi-root[data-mobile] .mu-expr-grid { grid-template-columns: repeat(3, 1fr); }
 #mundi-root .mu-settings-body, #mundi-root .mu-native-wrap, #mundi-root .mu-native-host, #mundi-root .mu-lib-body > * { min-width: 0; }
 #mundi-root .mu-native-host { width: 100%; overflow-x: auto; }
 /* backgrounds tab */
 #mundi-root .mu-lib-list.is-bgs .mu-lib-items { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 #mundi-root .mu-lib-list.is-bgs .mu-lib-item img, #mundi-root .mu-lib-list.is-bgs .mu-lib-item .mu-lib-thumb { aspect-ratio: 16 / 10; }
 #mundi-root .mu-lib-list.is-bgs .mu-lib-item > span { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#mundi-root .mu-bg-big { width: 100%; max-height: 52vh; object-fit: contain; border-radius: 10px; background: #000; }
+#mundi-root .mu-bg-big { width: 100%; max-height: 52vh; max-height: 52dvh; object-fit: contain; border-radius: 10px; background: #000; }
 
 /* one width for every settings page: Mundi's own tabs and SillyTavern's panels line up the same way */
 #mundi-root .mu-settings-layout, #mundi-root .mu-settings-layout:has(.is-native) { max-width: 1320px; grid-template-columns: 230px minmax(0, 1fr); }
@@ -160,13 +157,13 @@
 #mundi-root .mu-settings-body.is-native h3, #mundi-root .mu-settings-body.is-native h4 { margin: 14px 0 8px; }
 /* the world creator uses the whole screen instead of a narrow box */
 #mundi-root .mu-cw-layout { max-width: 1600px; grid-template-columns: 220px minmax(0, 1fr); }
-@media (max-width: 760px) { #mundi-root .mu-settings-layout, #mundi-root .mu-settings-layout:has(.is-native), #mundi-root .mu-cw-layout { grid-template-columns: 1fr; } }
+#mundi-root[data-mobile] .mu-settings-layout, #mundi-root[data-mobile] .mu-settings-layout:has(.is-native), #mundi-root[data-mobile] .mu-cw-layout { grid-template-columns: 1fr; }
 
 /* AI response settings: sliders on the left, the prompt list on the right */
 #mundi-root .mu-native-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 #mundi-root .mu-native-cols:not(:has(.mu-native-side .mu-native)) { grid-template-columns: minmax(0, 1fr); }
 #mundi-root .mu-native-cols:not(:has(.mu-native-side .mu-native)) .mu-native-side { display: none; }
-#mundi-root .mu-native-side { position: sticky; top: 0; max-height: calc(100vh - 140px); overflow: auto; }
+#mundi-root .mu-native-side { position: sticky; top: 0; max-height: calc(100vh - 140px); max-height: calc(100dvh - 140px); overflow: auto; }
 #mundi-root .mu-native-side #completion_prompt_manager { display: block !important; margin: 0; }
 #mundi-root .mu-settings-layout:has(.mu-native-cols) { max-width: 1320px; }
 @media (max-width: 1100px) { #mundi-root .mu-native-cols { grid-template-columns: minmax(0, 1fr); } #mundi-root .mu-native-side { position: static; max-height: none; } }

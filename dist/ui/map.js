@@ -341,8 +341,10 @@ export const mapInput = {
             if (!v.k)
                 return;
             if (pts.size === 2) {
-                const [a, b] = [...pts.values()];
-                pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), k: v.k };
+                const [a, b] = [...pts.values()], rc = stage.getBoundingClientRect(), zz = uiZoom();
+                const cx = ((a.x + b.x) / 2 - rc.left - rc.width / 2) / zz;
+                const cy = ((a.y + b.y) / 2 - rc.top - rc.height / 2) / zz;
+                pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), k: v.k, vx: v.x, vy: v.y, cx, cy };
                 pan = null;
                 return;
             }
@@ -352,8 +354,16 @@ export const mapInput = {
             if (pts.has(e.pointerId))
                 pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
             if (pinch && pts.size === 2) {
-                const [a, b] = [...pts.values()];
-                state.mapView = { ...state.mapView, k: pinch.k * Math.hypot(a.x - b.x, a.y - b.y) / (pinch.d || 1) };
+                const [a, b] = [...pts.values()], e0 = els();
+                if (!e0)
+                    return;
+                const rc = e0.stage.getBoundingClientRect(), zz = uiZoom();
+                const cx2 = ((a.x + b.x) / 2 - rc.left - rc.width / 2) / zz;
+                const cy2 = ((a.y + b.y) / 2 - rc.top - rc.height / 2) / zz;
+                const rawK = pinch.k * Math.hypot(a.x - b.x, a.y - b.y) / (pinch.d || 1);
+                const k2 = clampView({ z: 1, k: rawK, x: 0, y: 0 }, e0.stage, e0.map).k;
+                const r2 = k2 / (pinch.k || 1);
+                state.mapView = { z: 1, k: k2, x: cx2 - (pinch.cx - pinch.vx) * r2, y: cy2 - (pinch.cy - pinch.vy) * r2 };
                 moved = true;
                 applyMapView();
                 return;

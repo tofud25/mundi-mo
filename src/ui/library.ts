@@ -2,7 +2,7 @@
 // open save's notes and the world's rules. Reading is the default; "Edit" turns the fields into forms; "Advanced
 // settings" (shown only while editing) adds the fields most players never touch and SillyTavern's own panels.
 // Every change is saved into the native SillyTavern object (card, persona, lorebook, chat).
-import { state, notify, esc, game, toast, busy, settings, saveSettings, type LibFolder } from '../core/store.js';
+import { state, notify, esc, game, toast, busy, settings, saveSettings, onPhone, ROOT_ID, type LibFolder } from '../core/store.js';
 import { getWorld, loadWorld, BUILT_IN, activeStatuses, worlds } from '../core/world.js';
 import {
     ctx, characters, charOf, thumb, fullCharacter, saveCharacter, personas, savePersona, personaThumb, persona,
@@ -563,7 +563,7 @@ function rowHtml(r: Row) {
     const badges = `${r.crown ? `<b class="mu-crownmark" title="Default persona">${icon('crownFill')}</b>` : ''}${r.fav ? `<b class="mu-fav">${icon('starFill')}</b>` : ''}`;
     const n = L.tab === 'lorebooks' && !grid() ? loreCount(r.id, notify) : undefined;
     const count = L.tab === 'lorebooks' && !grid() ? `<small class="mu-lib-count" title="Entries">${n ?? '…'}</small>` : '';
-    return `<button class="mu-lib-item ${L.sel === r.id && !L.picked.length ? 'is-on' : ''} ${picked ? 'is-picked' : ''}" data-act="lib-sel" data-id="${esc(r.id)}" draggable="true" title="${esc(r.name)}">${box}${pic}<span data-notr>${esc(r.name)}</span>${badges}${count}</button>`;
+    return `<button class="mu-lib-item ${L.sel === r.id && !L.picked.length ? 'is-on' : ''} ${picked ? 'is-picked' : ''}" data-act="lib-sel" data-id="${esc(r.id)}" ${onPhone() ? '' : 'draggable="true"'} title="${esc(r.name)}">${box}${pic}<span data-notr>${esc(r.name)}</span>${badges}${count}</button>`;
 }
 
 function bulkBar(tab: ListTab) {
@@ -1106,6 +1106,12 @@ document.addEventListener('drop', async (e) => {
     DRAG.ids = []; DRAG.tab = '';
     document.querySelectorAll('#mundi-root .is-dragging, #mundi-root .is-drop').forEach(x => x.classList.remove('is-dragging', 'is-drop'));
     if (!t || !tab || tab !== listTab()) return;
+    await moveToFolder(t, ids);
+}, true);
+
+async function moveToFolder(t: HTMLElement | null | undefined, ids: string[]) {
+    const tab = listTab();
+    if (!t || !tab || !ids.length) return;
     const to = t.dataset.drop ?? '', from = L.folder ?? '';
     if (to === from) return;
     if (from) await F.put(tab, from, ids, false);
@@ -1113,4 +1119,75 @@ document.addEventListener('drop', async (e) => {
     const name = to ? F.list(tab).find(f => f.id === to)?.name ?? '' : '';
     toast(to ? `Moved to ${name}.` : 'Taken out of the folder.', 'success');
     clearPicks(); notify();
-}, true);
+}
+
+// Touch long-press on library items enters pick mode and allows dragging onto a folder tile.
+let tDrag: { id: string; sx: number; sy: number; active: boolean; ids: string[]; btn: HTMLElement; pill: HTMLElement | null; over: HTMLElement | null; timer: any } | null = null;
+let tSuppressClickUntil = 0;
+if (typeof document !== 'undefined') {
+    document.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse') return;
+        const raw = e.target as HTMLElement | null;
+        if (!raw?.closest?.(`#${ROOT_ID} .mu-library`) || raw.closest('.mu-check, input, select, textarea')) return;
+        const btn = raw.closest<HTMLElement>('.mu-lib-item[data-id]:not(.is-folder)');
+        if (!btn || !listTab()) return;
+        if (tDrag) { clearTimeout(tDrag.timer); tDrag = null; }
+        const id = btn.dataset.id!;
+        const cur = { id, sx: e.clientX, sy: e.clientY, active: false, ids: [] as string[], btn, pill: null as HTMLElement | null, over: null as HTMLElement | null, timer: null as any };
+        tDrag = cur;
+        cur.timer = setTimeout(() => {
+            if (tDrag !== cur) return;
+            cur.active = true;
+            cur.ids = L.picking && L.picked.includes(id) ? [...L.picked] : [id];
+            if (!L.picking) { L.picking = true; L.picked = [id]; }
+            else if (!L.picked.includes(id)) L.picked = [...L.picked, id];
+            btn.classList.add('is-picked');
+            btn.style.touchAction = 'none';
+            navigator.vibrate?.(15);
+            const rEl = document.getElementById(ROOT_ID);
+            if (rEl) {
+                const pill = document.createElement('div');
+                pill.className = 'mu-touch-drag';
+                pill.textContent = cur.ids.length > 1 ? `Move ${cur.ids.length} items` : (btn.querySelector('span')?.textContent || 'Move item');
+                pill.style.left = `${cur.sx}px`;
+                pill.style.top = `${cur.sy}px`;
+                rEl.appendChild(pill);
+                cur.pill = pill;
+            }
+        }, 420);
+    });
+    document.addEventListener('pointermove', (e) => {
+        if (!tDrag) return;
+        if (!tDrag.active) {
+            if (Math.hypot(e.clientX - tDrag.sx, e.clientY - tDrag.sy) > 8) { clearTimeout(tDrag.timer); tDrag = null; }
+            return;
+        }
+        if (tDrag.pill) { tDrag.pill.style.left = `${e.clientX}px`; tDrag.pill.style.top = `${e.clientY}px`; }
+        const hit = document.elementFromPoint(e.clientX, e.clientY)?.closest?.<HTMLElement>(`#${ROOT_ID} [data-drop]`) ?? null;
+        if (hit !== tDrag.over) {
+            tDrag.over?.classList.remove('is-drop');
+            tDrag.over = hit;
+            hit?.classList.add('is-drop');
+        }
+    });
+    const endTouchDrag = async () => {
+        if (!tDrag) return;
+        clearTimeout(tDrag.timer);
+        const cur = tDrag; tDrag = null;
+        cur.btn.style.touchAction = '';
+        cur.pill?.remove(); cur.over?.classList.remove('is-drop');
+        if (!cur.active) return;
+        tSuppressClickUntil = Date.now() + 450;
+        if (cur.over) await moveToFolder(cur.over, cur.ids);
+        else notify();
+    };
+    document.addEventListener('pointerup', endTouchDrag);
+    document.addEventListener('pointercancel', endTouchDrag);
+    document.addEventListener('scroll', () => { if (tDrag && !tDrag.active) { clearTimeout(tDrag.timer); tDrag = null; } }, true);
+    document.addEventListener('click', (e) => {
+        if (Date.now() < tSuppressClickUntil && (e.target as HTMLElement | null)?.closest?.(`#${ROOT_ID} .mu-library`)) {
+            e.stopPropagation();
+            e.preventDefault();
+        }
+    }, true);
+}

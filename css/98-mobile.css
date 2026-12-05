@@ -9,9 +9,9 @@
 #mundi-root[data-mobile] input, #mundi-root[data-mobile] textarea, #mundi-root[data-mobile] select { font-size: max(16px, 1em); }   /* no zoom-in on focus (iOS) */
 
 /* ---------- row 1: you (left), Work · Map · menu (right) ---------- */
-#mundi-root[data-mobile] .mh-persona { top: var(--m-gap); left: var(--m-gap); right: auto; width: calc(100% - 2 * var(--m-gap) - 108px); max-width: none;
+#mundi-root[data-mobile] .mh-persona { top: var(--m-gap); left: var(--m-gap); right: auto; width: calc(100% - 2 * var(--m-gap) - var(--m-btns, 108px)); max-width: none;
     grid-template-columns: 52px minmax(0, 1fr); gap: 10px; padding: 7px 10px 7px 7px; border-radius: 20px; }
-#mundi-root[data-mobile] .mh-persona:has(~ .mh-corner .mh-mapbtn + .mh-mapbtn) { width: calc(100% - 2 * var(--m-gap) - 160px); }
+#mundi-root[data-mobile] .mh-persona:has(~ .mh-corner .mh-mapbtn + .mh-mapbtn) { width: calc(100% - 2 * var(--m-gap) - var(--m-btns, 160px)); }
 #mundi-root[data-mobile] .mh-face { width: 52px; height: 62px; border-radius: 14px; }
 #mundi-root[data-mobile] .mh-face-swap { width: 20px; height: 20px; right: 3px; bottom: 3px; opacity: 1; }
 #mundi-root[data-mobile] .mh-face-swap .mu-ic { width: 12px !important; height: 12px !important; }
@@ -40,8 +40,15 @@
 #mundi-root[data-mobile] .mh-corner .mh-lookpop { position: fixed; inset: 0; top: 0 !important; right: 0; width: auto !important; max-width: none !important; max-height: none !important; height: 100%; border-radius: 0 !important; z-index: 60; display: grid; grid-template-rows: auto minmax(0, 1fr); }
 #mundi-root[data-mobile] .mh-corner .mh-lookpop > header { padding: 14px 14px 10px; }
 
-/* your household: small faces under your card */
-#mundi-root[data-mobile] .mh-house { top: calc(var(--m-gap) + 84px); left: var(--m-gap); padding: 3px 8px 3px 6px; gap: 4px; }
+/* portrait vertical row cascade: Row 1 (persona+corner) -> Row 2 (clock) -> Row 3 (house+where) -> Row 4 (here+acts) */
+#mundi-root[data-mobile="port"] { --m-r3: 84px; --m-r4: 84px; }
+#mundi-root[data-mobile="port"]:has(.mh-clock) { --m-r3: 138px; --m-r4: 138px; }
+#mundi-root[data-mobile="port"]:has(.mh-clock .mh-clock-needs) { --m-r3: 178px; --m-r4: 178px; }
+#mundi-root[data-mobile="port"]:has(.mh-house, .mh-where) { --m-r4: calc(var(--m-r3) + 46px); }
+
+/* your household: small faces on Row 3 left */
+#mundi-root[data-mobile="port"] .mh-house { top: calc(var(--m-gap) + var(--m-r3)) !important; left: var(--m-gap); padding: 3px 8px 3px 6px; gap: 4px; }
+#mundi-root[data-mobile="land"] .mh-house { top: calc(var(--m-gap) + 84px); left: var(--m-gap); padding: 3px 8px 3px 6px; gap: 4px; }
 #mundi-root[data-mobile] .mh-house-p { width: 28px; height: 28px; }
 #mundi-root[data-mobile] .mh-house-ic .mu-ic { width: 14px; height: 14px; }
 #mundi-root[data-mobile] .mh-house-pop { min-width: 0; width: min(280px, calc(100vw - 32px)); }
@@ -58,24 +65,27 @@
 #mundi-root[data-mobile] .mh-clock.is-bar .mh-bar-sky { flex-direction: row; align-items: center; gap: 4px; }
 #mundi-root[data-mobile] .mh-clock.is-bar .mh-season { display: none; }
 #mundi-root[data-mobile] .mh-clock.is-bar .mh-weather { font-size: 18px; }
-/* on the map: the clock card, small, under your card on the left */
-#mundi-root[data-mobile] .mh-clock:not(.is-bar) { top: calc(var(--m-gap) + 84px); bottom: auto; left: var(--m-gap); transform: none; width: 168px; padding: 8px 12px 0; border-radius: 18px; }
-#mundi-root[data-mobile]:has(.mh-house) .mh-clock:not(.is-bar) { top: calc(var(--m-gap) + 124px); }
+/* on the map: the clock card */
+#mundi-root[data-mobile="land"] .mh-clock:not(.is-bar) { top: calc(var(--m-gap) + 84px); bottom: auto; left: var(--m-gap); transform: none; width: 168px; padding: 8px 12px 0; border-radius: 18px; }
+#mundi-root[data-mobile="land"]:has(.mh-house) .mh-clock:not(.is-bar) { top: calc(var(--m-gap) + 124px); }
 #mundi-root[data-mobile] .mh-clock:not(.is-bar) .mh-time b { font-size: 24px; }
 #mundi-root[data-mobile] .mh-clock:not(.is-bar) .mh-clock-strip { margin-top: 4px; padding: 4px 12px; font-size: 10px; }
 #mundi-root[data-mobile] .mh-clock:not(.is-bar) .mh-weekday { font-size: 13px; }
 
-/* ---------- row 3: who is here (left), Things to do (right) ---------- */
-#mundi-root[data-mobile] .mh-here { top: calc(var(--m-gap) + var(--m-row3, 132px)) !important; left: var(--m-gap); right: auto; transform: none; max-width: calc(100% - 2 * var(--m-gap) - 150px);
+/* ---------- row 3/4: who is here (left), Things to do (right) ---------- */
+#mundi-root[data-mobile] .mh-here { top: calc(var(--m-gap) + var(--m-r4, var(--m-row3, 132px))) !important; left: var(--m-gap); right: auto; transform: none; max-width: calc(100% - 2 * var(--m-gap) - 184px);
     padding: 4px 8px 4px 10px; gap: 5px; overflow-x: auto; overflow-y: visible; scrollbar-width: none; }
 #mundi-root[data-mobile] .mh-here::-webkit-scrollbar { display: none; }
 #mundi-root[data-mobile] .mh-here > small { font-size: 10px; letter-spacing: 1px; margin-right: 2px; }
 #mundi-root[data-mobile] .mh-here-p img { width: 34px; height: 34px; }
 #mundi-root[data-mobile] .mh-here-p b { display: none; }
-#mundi-root[data-mobile] .mh-people { top: calc(var(--m-gap) + var(--m-row3, 132px)); left: var(--m-gap); right: auto; bottom: auto; width: auto; max-width: calc(100% - 2 * var(--m-gap)); grid-auto-flow: column; padding: 6px; gap: 6px; overflow-x: auto; }
+#mundi-root[data-mobile] .mh-people { top: calc(var(--m-gap) + var(--m-r4, var(--m-row3, 132px))); left: var(--m-gap); right: auto; bottom: auto; width: auto; max-width: calc(100% - 2 * var(--m-gap)); grid-auto-flow: column; padding: 6px; gap: 6px; overflow-x: auto; }
 #mundi-root[data-mobile] .mh-here ~ .mh-people { display: none; }   /* in a place, "Here" already shows them */
 
-#mundi-root[data-mobile] .mh-acts { top: calc(var(--m-gap) + var(--m-row3, 132px)); right: var(--m-gap); left: var(--m-gap); width: auto; max-height: calc(100% - var(--m-dlg) - var(--m-gap) * 2 - var(--m-row3, 132px)); pointer-events: none; }
+#mundi-root[data-mobile] .mh-acts { top: calc(var(--m-gap) + var(--m-r4, var(--m-row3, 132px))); right: var(--m-gap); left: var(--m-gap); width: auto; max-height: calc(100% - var(--m-dlg) - var(--m-gap) * 2 - var(--m-r4, var(--m-row3, 132px)) - 44px); pointer-events: none; }
+#mundi-root[data-mobile="port"]:has(.mh-here) .mh-acts:not(.is-closed) { top: calc(var(--m-gap) + var(--m-r4) + 52px); max-height: calc(100% - var(--m-dlg) - var(--m-gap) * 2 - var(--m-r4) - 120px); }
+#mundi-root[data-mobile="land"]:has(.mh-here) .mh-acts:not(.is-closed) { top: calc(var(--m-gap) + var(--m-row3, 132px) + 50px); max-height: calc(100% - var(--m-gap) * 2 - var(--m-row3, 132px) - 96px); }
+#mundi-root[data-mobile] .mh-acts.is-closed { left: auto; width: auto; }
 #mundi-root[data-mobile] .mh-acts > * { pointer-events: auto; }
 #mundi-root[data-mobile] .mh-acts-head { height: 42px; padding: 0 14px !important; font-size: 12px; }
 #mundi-root[data-mobile] .mh-acts-head em { font-style: normal; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; display: grid; place-items: center; font-size: 11px; background: var(--accent); color: var(--aon, #fff); }
@@ -187,29 +197,175 @@
 #mundi-root[data-mobile="land"] .mu-phone { left: 50% !important; box-shadow: -12px 0 40px rgba(0, 0, 0, .5) !important; }
 
 /* ---------- row 1 on a phone: you · the clock card · the buttons (the clock is a card in a place too, not a bar) ---------- */
-#mundi-root[data-mobile] { --m-btns: 108px; --m-clk: 132px; }
+#mundi-root[data-mobile] { --m-btns: 108px; --m-clk: 196px; }
 #mundi-root[data-mobile]:has(.mh-corner .mh-mapbtn + .mh-mapbtn) { --m-btns: 160px; }
-#mundi-root[data-mobile] .mh-persona, #mundi-root[data-mobile] .mh-persona:has(~ .mh-corner .mh-mapbtn + .mh-mapbtn) { width: calc(100% - 3 * var(--m-gap) - var(--m-btns) - var(--m-clk)); }
-#mundi-root[data-mobile="land"] .mh-persona, #mundi-root[data-mobile="land"] .mh-persona:has(~ .mh-corner .mh-mapbtn + .mh-mapbtn) { width: calc(50% - 3 * var(--m-gap) - var(--m-btns) - var(--m-clk)); }
-#mundi-root[data-mobile] .mh-clock:not(.is-bar), #mundi-root[data-mobile]:has(.mh-house) .mh-clock:not(.is-bar) {
-    top: var(--m-gap) !important; bottom: auto !important; left: auto !important; right: calc(var(--m-gap) + var(--m-btns)) !important; transform: none !important;
-    width: var(--m-clk) !important; min-width: 0; height: 76px; padding: 6px 10px 0 !important; border-radius: 20px; display: grid; grid-template-rows: auto auto 1fr; overflow: hidden; }
-#mundi-root[data-mobile="land"] .mh-clock:not(.is-bar) { right: calc(var(--m-half) + var(--m-btns)) !important; }
+#mundi-root[data-mobile="port"] .mh-persona,
+#mundi-root[data-mobile="port"] .mh-persona:has(~ .mh-corner .mh-mapbtn + .mh-mapbtn) { width: calc(100% - 2 * var(--m-gap) - var(--m-btns)); }
+#mundi-root[data-mobile="port"] .mh-clock:not(.is-bar),
+#mundi-root[data-mobile="port"]:has(.mh-house) .mh-clock:not(.is-bar) {
+    top: calc(var(--m-gap) + 84px) !important; bottom: auto !important;
+    left: var(--m-gap) !important; right: var(--m-gap) !important; transform: none !important;
+    width: auto !important; max-width: none !important; min-width: 0; height: auto !important; min-height: 44px;
+    padding: 6px 12px !important; border-radius: 18px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 4px 12px; overflow: hidden;
+}
+#mundi-root[data-mobile="port"] .mh-clock:not(.is-bar) .mh-clock-strip { margin: 0; padding: 2px 8px; border-radius: 10px; font-size: 10px; align-self: center; gap: 8px; }
+#mundi-root[data-mobile="port"] .mh-clock.is-bar {
+    top: calc(var(--m-gap) + 84px) !important; bottom: auto !important;
+    left: var(--m-gap) !important; right: var(--m-gap) !important; transform: none !important;
+    width: auto !important; max-width: none !important; padding: 6px 12px !important; gap: 10px;
+}
+#mundi-root[data-mobile="port"]:has(.mh-clock) { --m-row2: 138px; --m-row3: 184px; }
+#mundi-root[data-mobile="port"]:has(.mh-clock .mh-clock-needs) { --m-row2: 178px; --m-row3: 224px; }
+#mundi-root[data-mobile="port"]:has(.mh-clock):has(.mh-here) { --m-row3: 234px; }
+#mundi-root[data-mobile="port"]:has(.mh-clock) .mh-where { top: calc(var(--m-gap) + var(--m-r3, 138px)) !important; max-width: calc(100% - 2 * var(--m-gap) - 118px); }
+#mundi-root[data-mobile="port"] .mu-mapnav { top: calc((var(--m-gap) + var(--m-r3, 138px) + 46px) * var(--mu-hud, 1)); }
+#mundi-root[data-mobile="port"]:has(.mh-clock) .mh-here { top: calc(var(--m-gap) + var(--m-r4, 184px)) !important; }
+#mundi-root[data-mobile="port"]:has(.mh-clock) .mu-pcard { top: calc(var(--m-gap) + var(--m-r4, 184px) + 54px) !important; }
+#mundi-root[data-mobile="land"] .mh-persona,
+#mundi-root[data-mobile="land"] .mh-persona:has(~ .mh-corner .mh-mapbtn + .mh-mapbtn) { width: calc(50% - 3 * var(--m-gap) - var(--m-btns) - var(--m-clk)); }
+#mundi-root[data-mobile="land"]:has(.mu-map, .mu-plan-stage) .mh-persona,
+#mundi-root[data-mobile="land"]:has(.mu-map, .mu-plan-stage) .mh-persona:has(~ .mh-corner .mh-mapbtn + .mh-mapbtn) { width: calc(100% - 3 * var(--m-gap) - var(--m-btns) - var(--m-clk)); }
+#mundi-root[data-mobile="land"]:has(.mu-map, .mu-plan-stage) .mh-corner { right: var(--m-gap); }
+#mundi-root[data-mobile="land"]:has(.mu-map, .mu-plan-stage) :is(.mh-peek, .mh-bookbtn) { right: var(--m-gap); }
+#mundi-root[data-mobile="land"] .mh-clock:not(.is-bar),
+#mundi-root[data-mobile="land"]:has(.mh-house) .mh-clock:not(.is-bar) {
+    top: var(--m-gap) !important; bottom: auto !important; left: auto !important; right: calc(var(--m-half) + var(--m-btns)) !important; transform: none !important;
+    width: var(--m-clk) !important; min-width: 0; height: 76px; padding: 6px 10px 0 !important; border-radius: 20px; display: grid; grid-template-rows: auto auto 1fr; overflow: hidden;
+}
+#mundi-root[data-mobile="land"]:has(.mu-map, .mu-plan-stage) .mh-clock:not(.is-bar),
+#mundi-root[data-mobile="land"]:has(.mu-map, .mu-plan-stage):has(.mh-house) .mh-clock:not(.is-bar) { right: calc(var(--m-gap) + var(--m-btns)) !important; }
 #mundi-root[data-mobile] .mh-clock:not(.is-bar) .mh-clock-top { gap: 4px; }
-#mundi-root[data-mobile] .mh-clock:not(.is-bar) .mh-time b { font-size: 22px; line-height: 1.05; }
+#mundi-root[data-mobile="land"] .mh-clock:not(.is-bar) .mh-time b { font-size: 22px; line-height: 1.05; }
+#mundi-root[data-mobile="port"] .mh-clock:not(.is-bar) .mh-time b { font-size: 20px; line-height: 1; }
 #mundi-root[data-mobile] .mh-clock:not(.is-bar) .mh-weather { font-size: 20px; }
-#mundi-root[data-mobile] .mh-clock:not(.is-bar) .mh-clock-row { gap: 4px; margin: 0; }
+#mundi-root[data-mobile] .mh-clock:not(.is-bar) .mh-clock-row { gap: 6px; margin: 0; }
 #mundi-root[data-mobile] .mh-clock:not(.is-bar) .mh-weekday { font-size: 11px; letter-spacing: .5px; }
 #mundi-root[data-mobile] .mh-clock:not(.is-bar) .mh-season { display: inline; font-size: 10px; white-space: nowrap; }
-#mundi-root[data-mobile] .mh-clock:not(.is-bar) .mh-clock-strip { margin: 3px -10px 0; padding: 3px 10px; font-size: 9px; align-self: end; }
+#mundi-root[data-mobile="land"] .mh-clock:not(.is-bar) .mh-clock-strip { margin: 3px -10px 0; padding: 3px 10px; font-size: 9px; align-self: end; }
 /* where you are: a small pill on the right, under the clock and the buttons (your household is on the left) */
 #mundi-root[data-mobile] .mh-where { position: absolute; top: calc(var(--m-gap) + 84px) !important; left: auto; right: var(--m-gap); bottom: auto; transform: none; zoom: var(--mu-hud, 1);
     max-width: 58%; display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; font-size: 12px; white-space: nowrap; }
+#mundi-root[data-mobile="port"] .mh-where { top: calc(var(--m-gap) + var(--m-r3, 84px)) !important; max-width: calc(100% - 2 * var(--m-gap) - 118px); }
 #mundi-root[data-mobile] .mh-where span { overflow: hidden; text-overflow: ellipsis; }
 #mundi-root[data-mobile] .mh-where .mu-ic { width: 13px; height: 13px; flex: none; }
 #mundi-root[data-mobile="land"] .mh-where { right: var(--m-half); max-width: 28%; }
-#mundi-root[data-mobile] .mu-tabs:has(> .mu-tabs-st) { flex-wrap: wrap; overflow: visible; row-gap: 8px; }
-#mundi-root[data-mobile] .mu-tabs-st { display: flex; flex: 1 0 100%; gap: 6px; align-items: center; overflow-x: auto; scrollbar-width: none; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, .08); }
+#mundi-root[data-mobile] .mu-settings-layout,
+#mundi-root[data-mobile] .mu-settings > .mu-settings-layout,
+#mundi-root[data-mobile] .mu-cw-layout { grid-template-columns: minmax(0, 1fr); }
+#mundi-root[data-mobile] .mu-tabs { min-width: 0; max-width: 100%; }
+#mundi-root[data-mobile] .mu-tabs:has(> .mu-tabs-st) { flex-wrap: wrap; overflow: hidden; row-gap: 8px; min-width: 0; max-width: 100%; }
+#mundi-root[data-mobile] .mu-tabs-st { display: flex; flex: 1 0 100%; min-width: 0; max-width: 100%; gap: 6px; align-items: center; overflow-x: auto; scrollbar-width: none; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, .08); }
+
+/* Safe areas inside #mundi-main */
+#mundi-root[data-mobile] #mundi-main {
+    top: env(safe-area-inset-top, 0px);
+    right: env(safe-area-inset-right, 0px);
+    bottom: env(safe-area-inset-bottom, 0px);
+    left: env(safe-area-inset-left, 0px);
+}
+
+/* Tablet portrait (761..960px, coarse pointer) */
+#mundi-root[data-mobile="port"][data-tablet="1"] { --m-gap: 12px; --m-dlg: min(42dvh, 420px); }
+
+/* Library landscape width hygiene + World creator & map editor stacking */
+#mundi-root[data-mobile="land"] .mu-lib-body { grid-template-columns: minmax(250px, 280px) minmax(0, 1fr); }
+#mundi-root[data-mobile] .mu-lib-list { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+#mundi-root[data-mobile] .mu-lib-filter { min-width: 0; max-width: 100%; }
+#mundi-root[data-mobile] .mu-lib-tools { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; max-width: 100%; }
+#mundi-root[data-mobile] .mu-lib-searchrow { flex-wrap: wrap; min-width: 0; max-width: 100%; }
+#mundi-root[data-mobile] .mu-lib-searchrow input { min-width: 0; width: 100%; flex: 1 1 80px; }
+#mundi-root[data-mobile] .mu-cw-master,
+#mundi-root[data-mobile] .mu-me,
+#mundi-root[data-mobile] .mu-me-pf { grid-template-columns: minmax(0, 1fr); }
+#mundi-root[data-mobile] .mu-me-maps { grid-row: auto; }
+#mundi-root[data-mobile] .mu-me-side { grid-column: 1; }
+#mundi-root[data-mobile] .mu-cw-list { max-height: 220px; }
+
+/* Home floor plan clearances: stack plan + floor switcher + missing rooms without overlapping */
+#mundi-root[data-mobile] .mu-map.is-plan {
+    overflow-y: auto; overflow-x: hidden;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+}
+#mundi-root[data-mobile="port"] .mu-map.is-plan {
+    padding: calc((var(--m-gap) + var(--m-r3, 178px) + 46px) * var(--mu-hud, 1)) 10px calc(var(--m-gap) + 70px);
+}
+#mundi-root[data-mobile="land"] .mu-map.is-plan {
+    padding: calc((var(--m-gap) + 114px) * var(--mu-hud, 1)) 76px 12px 12px;
+}
+#mundi-root[data-mobile] .mu-plan-stage {
+    position: static !important; inset: auto !important; padding: 0 !important;
+    width: 100%; display: grid; place-items: center; flex: none; touch-action: manipulation;
+}
+#mundi-root[data-mobile="port"] .mu-plan { width: min(100%, calc((100dvh - 340px) * var(--r, 1.6))); min-width: min(100%, 280px); max-height: none; }
+#mundi-root[data-mobile="land"] .mu-plan { width: min(100%, calc((100dvh - 150px) * var(--r, 1.6))); min-width: 260px; max-height: none; }
+#mundi-root[data-mobile] .mu-plan-bar {
+    position: static !important; left: auto; bottom: auto;
+    width: 100%; max-width: 100% !important; display: grid; gap: 8px; justify-items: stretch; flex: none;
+}
+#mundi-root[data-mobile] .mu-plan-floors { padding-top: 28px; gap: 8px; justify-content: center; }
+#mundi-root[data-mobile] .mu-plan-floors button {
+    min-width: 0; flex: 1 1 92px; padding: 10px 12px !important;
+    font-size: 13px !important; letter-spacing: .08em; min-height: 44px;
+}
+#mundi-root[data-mobile] .mu-plan-lost { max-width: 100%; }
+
+/* Soft keyboard open: expand composer/dialog and hide decorative scene HUD */
+#mundi-root[data-mobile][data-kb="1"][data-view="scene"] :is(.mh-people, .mh-acts, .mh-here, .mh-peek, .mh-bookbtn, .mu-dock, .mu-sprites, .mh-clock, .mh-where, .mh-house) {
+    display: none !important;
+}
+#mundi-root[data-mobile="port"][data-kb="1"] .mu-dialog {
+    top: calc((var(--m-gap) + 84px) * var(--mu-hud, 1)) !important; bottom: var(--m-gap) !important; height: auto !important; max-height: none;
+}
+#mundi-root[data-mobile="land"][data-kb="1"] .mu-dialog {
+    left: var(--m-gap) !important; right: var(--m-gap) !important; width: auto !important; top: var(--m-gap) !important; bottom: var(--m-gap) !important; height: auto !important; transform: none; border-radius: 18px !important;
+}
+#mundi-root[data-mobile="land"][data-kb="1"][data-view="scene"] :is(.mh-persona, .mh-corner) {
+    display: none !important;
+}
+
+/* Touch targets (>= 44x44px) and tap-reveal line tools */
+#mundi-root[data-mobile] :is(
+    .mh-menu, .mh-mapbtn, .mh-acts-head, .mh-here-p, .mh-person,
+    .mh-modes button, .mu-composer-tools button, .mu-line-tools button, .mu-swipes button,
+    .mu-tabs button, .mu-lib-searchrow > button, .mu-lib-crumb button, .mu-lib-headbtns .mu-favbtn,
+    .mu-lib-bulk button, .mu-close, .mu-ibtn, .mu-zoom > button
+) { min-width: 44px; min-height: 44px; }
+#mundi-root[data-mobile] .mh-here-p { display: inline-grid; place-items: center; padding: 0 !important; }
+#mundi-root[data-mobile] .mh-modes button { padding: 6px 12px !important; }
+#mundi-root[data-mobile] .mu-line-tools button,
+#mundi-root[data-mobile] .mu-swipes button { padding: 4px 10px; }
+#mundi-root[data-mobile] .mu-chip { min-height: 44px; padding: 6px 12px; }
+#mundi-root[data-mobile] .mu-toast-x { opacity: 1; width: 32px; height: 32px; }
+#mundi-root[data-mobile] .mu-toast-x::after { content: ""; position: absolute; inset: -6px; }
+#mundi-root[data-mobile] .mu-pin {
+    min-width: 44px; min-height: 44px; justify-content: center; align-items: center; overflow: visible;
+}
+#mundi-root[data-mobile] .mu-pin .label {
+    position: absolute; top: calc(50% + 12px); left: 50%; transform: translateX(-50%);
+}
+#mundi-root[data-mobile] .mu-pin .faces {
+    position: absolute; bottom: calc(50% + 10px); left: 50%; transform: translateX(-50%);
+}
+@media (hover: none), (pointer: coarse) {
+    #mundi-root .mu-line-tools { pointer-events: none; }
+    #mundi-root .mu-line:last-child .mu-line-tools,
+    #mundi-root .mu-line:focus-within .mu-line-tools,
+    #mundi-root .mu-line.is-tools .mu-line-tools { opacity: 1; pointer-events: auto; }
+}
+
+/* Library touch drag pill & drop target highlight */
+#mundi-root .mu-touch-drag {
+    position: fixed; z-index: 9999; pointer-events: none;
+    transform: translate(-50%, -135%); padding: 8px 14px; border-radius: 999px;
+    background: var(--accent); color: #04211f; font: 700 13px/1.2 system-ui, sans-serif;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .45); white-space: nowrap;
+}
+#mundi-root [data-drop].is-drop {
+    outline: 2px solid var(--accent); outline-offset: 2px;
+    background: color-mix(in srgb, var(--accent) 24%, transparent) !important;
+}
 #mundi-root[data-mobile] .mu-tabs-st::-webkit-scrollbar { display: none; }
 #mundi-root[data-mobile] .mu-tabs-st > button { flex: none; }
 #mundi-root[data-mobile] .mu-tabs-st > .mu-tabs-group { flex: none; margin: 0 4px 0 2px; }

@@ -6,7 +6,8 @@
 }
 #mundi-root:not([data-mobile]) .mu-tut .mu-tut-box img, #mundi-root:not([data-mobile]) .mu-tut .mu-tut-box.is-wide img { width: 220px; height: 330px; margin: -34px 0 -18px -8px; align-self: end; }
 #mundi-root:not([data-mobile]) .mu-tut .mu-tut-talk p { font-size: 16px; line-height: 1.5; }
-@media (max-width: 760px) { #mundi-root .mu-tut-box { grid-template-columns: 96px 1fr; } #mundi-root .mu-tut-box img, #mundi-root .mu-tut-box.is-wide img { width: 110px; height: 165px; margin: -50px 0 -12px -12px; } }
+#mundi-root[data-mobile] .mu-tut-box { grid-template-columns: 96px 1fr; }
+#mundi-root[data-mobile] .mu-tut-box img, #mundi-root[data-mobile] .mu-tut-box.is-wide img { width: 110px; height: 165px; margin: -50px 0 -12px -12px; }
 /* Same place and same size on every step: the box never moves, and the buttons stay at its bottom. */
 #mundi-root:not([data-mobile]) .mu-tut .mu-tut-box, #mundi-root:not([data-mobile]) .mu-tut.box-left .mu-tut-box, #mundi-root:not([data-mobile]) .mu-tut.box-top .mu-tut-box, #mundi-root:not([data-mobile]) .mu-tut:not(.has-target) .mu-tut-box {
     top: calc(50% - 175px); transform: translateX(-50%); height: 350px; min-height: 0; align-items: stretch; animation: none;
@@ -17,7 +18,7 @@
 #mundi-root:not([data-mobile]) .mu-tut .mu-tut-talk > p:first-of-type { flex: 0 1 auto; overflow-y: auto; min-height: 0; }
 #mundi-root:not([data-mobile]) .mu-tut .mu-tut-btns { margin-top: auto; flex-wrap: nowrap; }
 #mundi-root:not([data-mobile]) .mu-tut .mu-tut-btns .mu-primary { min-width: 110px; }
-@media (max-width: 760px) { #mundi-root .mu-tut-talk p { font-size: 16px; } }
+#mundi-root[data-mobile] .mu-tut-talk p { font-size: 16px; }
 #mundi-root:not([data-mobile]) .mu-tut .mu-tut-task { font-size: 15px !important; }
 /* The first time Mundi opens: only the language, before Stella */
 #mundi-root .mu-lang-pick { width: min(440px, 100%); display: grid !important; grid-template-rows: auto !important; gap: 10px; text-align: center; padding: 26px 26px 28px !important; }

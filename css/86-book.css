@@ -9,7 +9,7 @@
 #mundi-root .mu-book {
     /* ink on paper, whatever the theme */
     --fg: #3a2817; --muted: #6e5434; --line: rgba(110, 76, 38, .28); --bg: transparent; --bg2: rgba(255, 248, 228, .55); --panel: transparent;
-    position: relative; width: min(1560px, calc(100vw - 32px), calc((100vh - 40px) * 1.3605)); aspect-ratio: 1800 / 1323;
+    position: relative; width: min(1560px, calc(100vw - 32px), calc((100vh - 40px) * 1.3605)); width: min(1560px, calc(100vw - 32px), calc((100dvh - 40px) * 1.3605)); aspect-ratio: 1800 / 1323;
     background: url("assets/medieval/book-open.webp") center / 100% 100% no-repeat; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .6));
     color: var(--fg); font-family: "EB Garamond", Georgia, serif; font-size: clamp(13px, 1.25vw, 18px);
     perspective: 2200px;
@@ -102,23 +102,21 @@
 #mundi-root .mu-bk-flourish { text-align: center; font-size: 2em; color: rgba(139, 46, 31, .55); margin: 10px 0 0; }
 
 /* small screens: one page at a time, the ribbons become a row of tabs */
-@media (max-width: 760px) {
-    #mundi-root .mu-bk-wrap { padding: 0; }
-    #mundi-root .mu-book { position: absolute; inset: 0; width: auto; height: auto; aspect-ratio: auto; background: linear-gradient(180deg, #f6ead0, #e9d5aa); filter: none; display: flex; flex-direction: column; font-size: 15px; }
-    #mundi-root .mu-bk-page { position: static; width: auto; height: auto; flex: 1; padding: 54px 16px 12px; }
-    #mundi-root .mu-bk-page.is-left { display: none; }
-    #mundi-root .mu-book.is-home .mu-bk-page.is-left { display: block; flex: none; padding-bottom: 0; }
-    #mundi-root .mu-book.is-home .mu-bk-page.is-left .mu-bk-h, #mundi-root .mu-book.is-home .mu-bk-toc { display: none; }
-    #mundi-root .mu-book.is-home .mu-bk-page.is-right { padding-top: 0; }
-    #mundi-root .mu-bk-leaf { display: none; }
-    #mundi-root .mu-bk-ribbons { position: static; order: 3; display: flex; overflow-x: auto; gap: 2px; padding: 4px; background: #3a2412; pointer-events: auto; }
-    #mundi-root .mu-bk-ribbon, #mundi-root .mu-bk-ribbon:hover:not(:disabled) { position: relative; top: auto !important; left: auto; width: auto; height: 44px; flex: 1 0 auto; padding: 0 10px; justify-content: center; transform: none; }
-    #mundi-root .mu-bk-ribbon span { display: none; }
-    #mundi-root .mu-bk-ribbon.is-here { background: #8b2e1f !important; border-radius: 6px; }
-    #mundi-root .mu-bk-ribbon.is-here::before { display: none; }
-    #mundi-root .mu-bk-ribbon em { right: 2px; top: 2px; }
-    #mundi-root .mu-bk-close { top: 10px; right: 12px; }
-}
+#mundi-root[data-mobile] .mu-bk-wrap { padding: 0; }
+#mundi-root[data-mobile] .mu-book { position: absolute; inset: 0; width: auto; height: auto; aspect-ratio: auto; background: linear-gradient(180deg, #f6ead0, #e9d5aa); filter: none; display: flex; flex-direction: column; font-size: 15px; }
+#mundi-root[data-mobile] .mu-bk-page { position: static; width: auto; height: auto; flex: 1; padding: 54px 16px 12px; }
+#mundi-root[data-mobile] .mu-bk-page.is-left { display: none; }
+#mundi-root[data-mobile] .mu-book.is-home .mu-bk-page.is-left { display: block; flex: none; padding-bottom: 0; }
+#mundi-root[data-mobile] .mu-book.is-home .mu-bk-page.is-left .mu-bk-h, #mundi-root[data-mobile] .mu-book.is-home .mu-bk-toc { display: none; }
+#mundi-root[data-mobile] .mu-book.is-home .mu-bk-page.is-right { padding-top: 0; }
+#mundi-root[data-mobile] .mu-bk-leaf { display: none; }
+#mundi-root[data-mobile] .mu-bk-ribbons { position: static; order: 3; display: flex; overflow-x: auto; gap: 2px; padding: 4px; background: #3a2412; pointer-events: auto; }
+#mundi-root[data-mobile] .mu-bk-ribbon, #mundi-root[data-mobile] .mu-bk-ribbon:hover:not(:disabled) { position: relative; top: auto !important; left: auto; width: auto; height: 44px; flex: 1 0 auto; padding: 0 10px; justify-content: center; transform: none; clip-path: none; }
+#mundi-root[data-mobile] .mu-bk-ribbon span { display: none; }
+#mundi-root[data-mobile] .mu-bk-ribbon.is-here { background: #8b2e1f !important; border-radius: 6px; }
+#mundi-root[data-mobile] .mu-bk-ribbon.is-here::before { display: none; }
+#mundi-root[data-mobile] .mu-bk-ribbon em { right: 2px; top: 2px; }
+#mundi-root[data-mobile] .mu-bk-close { top: 10px; right: 12px; }
 
 /* wooden buttons keep their gold letters on the page */
 #mundi-root .mu-book .mu-bk-page.is-right button:not(.mu-ibtn):not(.mu-ph-row):not(.mu-ph-chathead):not(.mu-chip):not(.mu-ch-like):not(.mu-ch-post) { color: #f6d98f; text-shadow: 0 1px 0 rgba(0, 0, 0, .45); }
@@ -132,7 +130,7 @@
 }
 #mundi-root .mu-bk-ribbon:hover span, #mundi-root .mu-bk-ribbon:focus-visible span { opacity: 1; transform: translate(4px, -50%); }
 #mundi-root .mu-bk-ribbon .mu-ic { width: 1.9em; height: 1.9em; }
-@media (max-width: 760px) { #mundi-root .mu-bk-ribbon span { display: none; } }
+#mundi-root[data-mobile] .mu-bk-ribbon span { display: none; }
 
 /* fields and choices written on the page */
 #mundi-root .mu-book textarea, #mundi-root .mu-book input[type="text"] { background: rgba(255, 250, 236, .85) !important; color: #3a2817 !important; border: 1px solid #b48d52 !important; font-family: inherit; }
@@ -182,7 +180,7 @@
 #mundi-root .mu-bk-ribbon:nth-child(8n+7) { --rb: #24665f; } #mundi-root .mu-bk-ribbon:nth-child(8n+8) { --rb: #4b4b55; }
 #mundi-root .mu-bk-ribbon.is-here { width: 6.4%; }
 #mundi-root .mu-bk-ribbon.is-here::before { display: none; }
-@media (max-width: 760px) { #mundi-root .mu-bk-ribbon, #mundi-root .mu-bk-ribbon:hover:not(:disabled) { clip-path: none; width: auto; } }
+#mundi-root[data-mobile] .mu-bk-ribbon, #mundi-root[data-mobile] .mu-bk-ribbon:hover:not(:disabled) { clip-path: none; width: auto; }
 
 /* the page is paper, whatever the phone's theme says (84-hud.css paints every phone screen dark) */
 #mundi-root .mu-book .mu-ph-screen, #mundi-root .mu-book .mu-ph-screen:has(.mu-ph-apps) {

@@ -139,16 +139,54 @@ document.addEventListener('wheel', (e) => {
     stage.scrollTop = fy * img.offsetHeight - (e.clientY - r.top);
 }, { passive: false });
 
-document.addEventListener('pointerdown', (e) => {
-    const t = e.target as HTMLElement;
-    if (!t.closest?.(`#${ROOT_ID} .mu-me-stage`) || !CW.w) return;
-    const pin = t.closest<HTMLElement>('.mu-me-pin');
-    const home = t.closest<HTMLElement>('.mu-me-home');
-    if (pin) drag = { id: pin.dataset.pin!, el: pin, sx: e.clientX, sy: e.clientY, moved: false };
-    else if (home && ME.mode !== 'homes') drag = { id: '', el: home, sx: e.clientX, sy: e.clientY, moved: false, home: { zone: home.dataset.zone!, k: Number(home.dataset.k) } };
-    else return;
-    e.preventDefault();
-});
+const mePts = new Map<number, { x: number; y: number }>();
+let mePinch: { d: number; z: number } | null = null;
+let meSuppressClickUntil = 0;
+
+if (typeof document !== 'undefined') {
+    document.addEventListener('pointerdown', (e) => {
+        const t = e.target as HTMLElement;
+        if (!t.closest?.(`#${ROOT_ID} .mu-me-stage`) || !CW.w) return;
+        mePts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (mePts.size === 2) {
+            const [a, b] = [...mePts.values()];
+            mePinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: ME.zoom };
+            drag = null;
+            e.preventDefault();
+            return;
+        }
+        const pin = t.closest<HTMLElement>('.mu-me-pin');
+        const home = t.closest<HTMLElement>('.mu-me-home');
+        if (pin) drag = { id: pin.dataset.pin!, el: pin, sx: e.clientX, sy: e.clientY, moved: false };
+        else if (home && ME.mode !== 'homes') drag = { id: '', el: home, sx: e.clientX, sy: e.clientY, moved: false, home: { zone: home.dataset.zone!, k: Number(home.dataset.k) } };
+        else return;
+        (drag.el as HTMLElement).setPointerCapture?.(e.pointerId);
+        e.preventDefault();
+    });
+    document.addEventListener('pointermove', (e) => {
+        if (mePts.has(e.pointerId)) mePts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (mePinch && mePts.size === 2) {
+            const [a, b] = [...mePts.values()];
+            ME.zoom = Math.max(0.5, Math.min(4, mePinch.z * Math.hypot(a.x - b.x, a.y - b.y) / (mePinch.d || 1)));
+            const img = document.querySelector<HTMLElement>(`#${ROOT_ID} .mu-me-stage [data-me-img]`);
+            if (img) img.style.width = `${ME.zoom * 100}%`;
+            meSuppressClickUntil = Date.now() + 450;
+            e.preventDefault();
+        }
+    });
+    const endMePtr = (e: PointerEvent) => {
+        mePts.delete(e.pointerId);
+        if (mePts.size < 2) mePinch = null;
+    };
+    document.addEventListener('pointerup', endMePtr);
+    document.addEventListener('pointercancel', endMePtr);
+    document.addEventListener('click', (e) => {
+        if (Date.now() < meSuppressClickUntil && (e.target as HTMLElement | null)?.closest?.(`#${ROOT_ID} .mu-me-stage`)) {
+            e.stopPropagation();
+            e.preventDefault();
+        }
+    }, true);
+}
 document.addEventListener('pointermove', (e) => {
     if (!drag) return;
     if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 4) return;

@@ -7,12 +7,17 @@ import type { Routine } from './world.js';
 
 export const EXT = 'mundi';
 export const ROOT_ID = 'mundi-root';
-// Phones: 'port' (upright: the HUD stacks in rows over the dialogue box), 'land' (sideways: the HUD on the left half, the dialogue box on the right), '' (a computer).
+// Phones & coarse portrait tablets: 'port' (HUD stacked over dialogue), 'land' (HUD left, dialogue right), '' (desktop / large landscape tablet).
 export function deviceMode(): '' | 'port' | 'land' {
     const mq = (q: string) => !!globalThis.matchMedia?.(q).matches;
     if (mq('(max-width: 760px)')) return 'port';
-    if (mq('(pointer: coarse) and (max-height: 520px)')) return 'land';
+    if (mq('(pointer: coarse) and (max-height: 560px) and (orientation: landscape)')) return 'land';
+    if (mq('(pointer: coarse) and (max-width: 960px)')) return 'port';
     return '';
+}
+export function isTablet(): boolean {
+    const mq = (q: string) => !!globalThis.matchMedia?.(q).matches;
+    return deviceMode() === 'port' && mq('(pointer: coarse) and (min-width: 761px)');
 }
 // Mundi's screen is zoomed by the Overall scale: what the browser measures (mouse, getBoundingClientRect) is on the
 // screen, while positions set inside Mundi are before the zoom. Divide screen pixels by this to place things inside.

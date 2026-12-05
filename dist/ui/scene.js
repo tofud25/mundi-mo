@@ -11,7 +11,7 @@ import { nativeHost } from './native.js';
 import { lockScene } from '../sim/life.js';
 import { soloOf } from './lifeui.js';
 import { judgeLine, judgeReaction, settleLine } from '../sim/mood.js';
-import { state, notify, esc, game, toast, ROOT_ID, saveGame } from '../core/store.js';
+import { state, notify, esc, game, toast, ROOT_ID, saveGame, onPhone } from '../core/store.js';
 import { getWorld, worldFile, systemOn } from '../core/world.js';
 import { chat, speakerOf, thumb, sendText, replyAs, regenerate, continueLast, impersonate, stop, swipeLeft, swipeRight, editMessage, deleteMessageAt, expressionOf, fetchSprites, saveChat, me, currentCharacter, charOf, characters, ctx, addUserLine, narratorLine, personaName, quiet, lorebooks, chatLores, setChatLores, scenarioOpen, scenarioCast, scenarioTitle, addToScenario, removeFromScenario, setChatBackground, newScenarioChat, persona, personas, personaThumb, usePersona, } from '../st/bridge.js';
 import { placeOf, isOuting } from '../sim/places.js';
@@ -21,6 +21,23 @@ import { bgHead, bgGrid } from './bgpick.js';
 import { presentAt } from '../sim/people.js';
 import { toolsHtml } from './tools.js';
 import { addBond } from '../sim/social.js';
+// Touch devices lack hover: tapping a message row toggles its action toolbar.
+if (typeof document !== 'undefined') {
+    document.addEventListener('click', (e) => {
+        if (!onPhone() && !globalThis.matchMedia?.('(hover: none)').matches)
+            return;
+        const t = e.target;
+        if (t?.closest?.('button, a, input, select, textarea, summary, [data-act], .mu-line-tools, .mu-qmenu'))
+            return;
+        const line = t?.closest?.(`#${ROOT_ID} .mu-line`);
+        if (!line || globalThis.getSelection?.()?.toString())
+            return;
+        const next = !line.classList.contains('is-tools');
+        document.querySelectorAll(`#${ROOT_ID} .mu-line.is-tools`).forEach(x => x.classList.remove('is-tools'));
+        if (next)
+            line.classList.add('is-tools');
+    });
+}
 import { mentionIn, closeMention } from './mention.js';
 import { visitStart } from '../sim/visits.js';
 import { icon } from './icons.js';

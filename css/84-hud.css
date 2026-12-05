@@ -85,7 +85,7 @@
 #mundi-root .mh-menu-pop .mu-ic { width: 18px; height: 18px; opacity: .85; }
 
 /* ----- people with you: left ----- */
-#mundi-root .mh-people { position: absolute; z-index: 19; left: 14px; top: 160px; bottom: calc(min(44vh, 440px) + 24px); margin: auto 0; height: fit-content; max-height: calc(100% - min(44vh, 440px) - 184px);
+#mundi-root .mh-people { position: absolute; z-index: 19; left: 14px; top: 160px; bottom: calc(min(44vh, 440px) + 24px); bottom: calc(min(44dvh, 440px) + 24px); margin: auto 0; height: fit-content; max-height: calc(100% - min(44vh, 440px) - 184px); max-height: calc(100% - min(44dvh, 440px) - 184px);
     overflow: auto; display: grid; gap: 14px; padding: 14px 12px; border-radius: 26px; width: 104px; scrollbar-width: none; }
 #mundi-root .mh-person { display: grid; justify-items: center; gap: 5px; padding: 0; background: none !important; border: 0 !important; box-shadow: none !important; color: var(--hud-fg) !important; }
 #mundi-root .mh-person img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: top; box-shadow: 0 0 0 2px rgba(255, 255, 255, .45), 0 6px 14px rgba(0, 0, 0, .3); transition: box-shadow .15s, transform .15s; }
@@ -98,7 +98,7 @@
 #mundi-root .mh-mini.is-time i { background: linear-gradient(90deg, #ff8a8a, #ff4d6d); box-shadow: 0 0 8px #ff4d6d; }
 
 /* ----- things to do: right ----- */
-#mundi-root .mh-acts { position: absolute; z-index: 19; right: 14px; top: 76px; bottom: auto; margin: 0; height: fit-content; max-height: calc(100% - min(44vh, 440px) - 100px);
+#mundi-root .mh-acts { position: absolute; z-index: 19; right: 14px; top: 76px; bottom: auto; margin: 0; height: fit-content; max-height: calc(100% - min(44vh, 440px) - 100px); max-height: calc(100% - min(44dvh, 440px) - 100px);
     width: 300px; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 8px; }
 #mundi-root .mh-acts-head { justify-self: end; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px !important; border-radius: 999px !important; font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--hud-fg) !important; }
 #mundi-root .mh-acts-head .mu-ic { width: 14px; height: 14px; }
@@ -141,18 +141,16 @@
     #mundi-root .mh-glass, #mundi-root .mu-dialog, #mundi-root .mu-pcard, #mundi-root .mu-bump, #mundi-root .mu-toast { background: var(--panel) !important; }
 }
 
-/* small screens: you and the clock on top, people and things to do as rows */
-@media (max-width: 760px) {
-    #mundi-root .mh-persona { width: auto; right: 80px; grid-template-columns: 64px 1fr; padding: 8px 10px; }
-    #mundi-root .mh-face { width: 64px; height: 80px; }
-    #mundi-root .mh-clock { top: auto; bottom: calc(38vh + 12px); left: 12px; transform: none; width: 200px; padding-top: 8px; }
-    #mundi-root .mh-time b { font-size: 24px; }
-    #mundi-root .mh-where { display: none; }
-    #mundi-root .mh-people { top: 150px; bottom: auto; width: auto; right: auto; grid-auto-flow: column; padding: 8px; }
-    #mundi-root .mh-person img { width: 48px; height: 48px; }
-    #mundi-root .mh-acts { top: 150px; bottom: auto; width: 230px; max-height: 40vh; }
-    #mundi-root .mh-peek { right: 12px; width: 110px; }
-}
+/* small screens (portrait): you and the clock on top, people and things to do as rows */
+#mundi-root[data-mobile="port"] .mh-persona { width: auto; right: 80px; grid-template-columns: 64px 1fr; padding: 8px 10px; }
+#mundi-root[data-mobile="port"] .mh-face { width: 64px; height: 80px; }
+#mundi-root[data-mobile="port"] .mh-clock { top: auto; bottom: calc(38vh + 12px); bottom: calc(38dvh + 12px); left: 12px; transform: none; width: 200px; padding-top: 8px; }
+#mundi-root[data-mobile="port"] .mh-time b { font-size: 24px; }
+#mundi-root[data-mobile="port"] .mh-where { display: none; }
+#mundi-root[data-mobile="port"] .mh-people { top: 150px; bottom: auto; width: auto; right: auto; grid-auto-flow: column; padding: 8px; }
+#mundi-root[data-mobile="port"] .mh-person img { width: 48px; height: 48px; }
+#mundi-root[data-mobile="port"] .mh-acts { top: 150px; bottom: auto; width: 230px; max-height: 40vh; max-height: 40dvh; }
+#mundi-root[data-mobile="port"] .mh-peek { right: 12px; width: 110px; }
 
 /* ---------- the phone ---------- */
 #mundi-root .mu-phone { border-radius: 46px !important; padding: 10px !important; background: linear-gradient(160deg, #3a4254, #12161f 40%, #0a0d14) !important;
@@ -233,10 +231,10 @@
     #mundi-root[data-dialogpos="left"] .mu-dialog { left: 14px; transform: none; width: min(760px, calc(100% - 340px)); }
     #mundi-root[data-dialogpos="left"] .mu-sprites { padding-left: min(760px, 50%); }
 }
-#mundi-root .mu-sprite { height: calc(88% * var(--mu-sprite-size, 1)); transform: translateY(calc(-1 * var(--mu-sprite-y, 0vh))); }
+#mundi-root .mu-sprite { height: calc(88% * var(--mu-sprite-size, 1)); transform: translateY(calc(-1 * var(--mu-sprite-y, 0dvh))); }
 #mundi-root .mu-sprite > img { transform: scaleX(var(--mu-sprite-w, 1)); transform-origin: bottom center; }
 /* card mode: without expression sprites, the character card stands in the scene like a framed portrait */
-#mundi-root.card-mode .mu-sprite .is-avatar { height: 40%; max-height: 40%; aspect-ratio: 2 / 3; border-radius: 22px; margin-bottom: 42vh;
+#mundi-root.card-mode .mu-sprite .is-avatar { height: 40%; max-height: 40%; aspect-ratio: 2 / 3; border-radius: 22px; margin-bottom: 42vh; margin-bottom: 42dvh;
     border: 2px solid rgba(255, 255, 255, .55); box-shadow: 0 0 0 6px rgba(255, 255, 255, .08), 0 20px 50px rgba(0, 0, 0, .55); }
 #mundi-root:not(.card-mode) .mu-sprite .is-avatar { height: 34%; max-height: 34%; border-radius: 50%; aspect-ratio: 1; }
 
@@ -244,7 +242,7 @@
 #mundi-root .mu-preview { position: relative; height: 200px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); margin-top: 6px; }
 #mundi-root .mu-preview-bg { position: absolute; inset: 0; background: linear-gradient(160deg, #3b5c86, #1d2a40 60%, #6b4a7a); }
 #mundi-root .mu-preview-sprite { position: absolute; bottom: 30%; left: 50%; width: calc(70px * var(--mu-sprite-w, 1) * var(--mu-sprite-size, 1)); height: calc(130px * var(--mu-sprite-size, 1));
-    transform: translate(-50%, calc(-1 * var(--mu-sprite-y, 0vh) * 0.3)); border-radius: 40px 40px 10px 10px; background: linear-gradient(180deg, #f2c4a8, #c8879a); opacity: .9; }
+    transform: translate(-50%, calc(-1 * var(--mu-sprite-y, 0dvh) * 0.3)); border-radius: 40px 40px 10px 10px; background: linear-gradient(180deg, #f2c4a8, #c8879a); opacity: .9; }
 #mundi-root .mu-preview-dialog { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); width: 70%; padding: 8px 12px; border-radius: 14px; font-size: calc(12px * var(--mu-scene-text, 1));
     background: color-mix(in srgb, #121826 calc(var(--mu-dialog, .8) * 100%), transparent); border: 1px solid rgba(255, 255, 255, .2); color: #fff; }
 #mundi-root[data-dialogpos="left"] .mu-preview-dialog { left: 10px; transform: none; }
@@ -261,7 +259,7 @@
 #mundi-root .mu-composer { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
 #mundi-root .mu-composer > .mh-modes { grid-column: 1 / -1; }
 /* SillyTavern's extensions menu, inside Mundi */
-#mundi-root .mh-extmenu { position: absolute; z-index: 30; right: 14px; bottom: calc(min(44vh, 440px) + 24px); width: 300px; max-height: 50vh; overflow: auto; padding: 10px; border-radius: 20px; }
+#mundi-root .mh-extmenu { position: absolute; z-index: 30; right: 14px; bottom: calc(min(44vh, 440px) + 24px); bottom: calc(min(44dvh, 440px) + 24px); width: 300px; max-height: 50vh; max-height: 50dvh; overflow: auto; padding: 10px; border-radius: 20px; }
 #mundi-root .mh-extmenu header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
 #mundi-root .mh-extmenu #extensionsMenu { display: flex !important; flex-direction: column; position: static !important; inset: auto !important; transform: none !important; background: none !important; border: 0 !important; box-shadow: none !important; max-height: none !important; opacity: 1 !important; }
 #mundi-root .mh-extmenu #extensionsMenu > * { cursor: pointer; padding: 6px 8px; border-radius: 10px; }

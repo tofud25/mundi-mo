@@ -8,7 +8,7 @@
 /* SillyTavern's prompt editor (the pencil in AI Response Configuration's prompt list): over Mundi, in the middle */
 body.mundi-open #completion_prompt_manager_popup {
     position: fixed !important; z-index: 9600 !important; inset: 50% auto auto 50% !important; transform: translate(-50%, -50%);
-    width: min(760px, 94vw) !important; min-width: 0 !important; max-width: 94vw !important; height: min(84vh, 820px) !important; max-height: 90vh !important; margin: 0 !important;
+    width: min(760px, 94vw) !important; min-width: 0 !important; max-width: 94vw !important; height: min(84vh, 820px) !important; height: min(84dvh, 820px) !important; max-height: 90vh !important; max-height: 90dvh !important; margin: 0 !important;
     overflow-y: auto !important; border-radius: 16px; box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .55), 0 24px 60px rgba(0, 0, 0, .5) !important;
     background-color: var(--SmartThemeBlurTintColor, rgba(20, 24, 36, .96));
 }
@@ -89,6 +89,7 @@ body.mundi-open #completion_prompt_manager_popup {
 #mundi-root .mu-world-edit .mu-ic { width: 17px; height: 17px; }
 #mundi-root .mu-world-edit:hover { background: var(--accent) !important; border-color: #fff !important; transform: scale(1.08); }
 #mundi-root .mu-dlg.mu-leave { width: min(580px, 94vw); } #mundi-root .mu-dlg.mu-leave .mu-dlg-btns { flex-wrap: nowrap; justify-content: flex-end; gap: 8px; }
+#mundi-root[data-mobile] .mu-dlg.mu-leave .mu-dlg-btns { flex-wrap: wrap; }
 
 /* World creator: the actions in a footer at the bottom (like New game), Delete in red */
 #mundi-root .mu-creator-ed .mu-cw-foot { gap: 10px; justify-content: flex-start; }
@@ -163,16 +164,16 @@ body.mundi-open #completion_prompt_manager_popup {
 
 /* Sprites: same size whatever the number of people. Each has a slot; with more people the slots come closer and
    overlap (no shrinking). Who spoke last is in front (--z). */
-#mundi-root .mu-sprites { display: block !important; isolation: isolate; padding: 0 !important; --slot: min(34%, calc(66vh * var(--mu-sprite-size, 1))); --edge: 4%; }
+#mundi-root .mu-sprites { display: block !important; isolation: isolate; padding: 0 !important; --slot: min(34%, calc(66dvh * var(--mu-sprite-size, 1))); --edge: 4%; }
 #mundi-root .mu-sprite { position: absolute !important; bottom: 0; max-width: none !important; width: var(--slot); z-index: var(--z, 1);
     --step: min(calc(var(--slot) * .92), calc((100% - 2 * var(--edge) - var(--slot)) / max(1, var(--n) - 1)));
     left: calc(50% + (var(--p, 0) - (var(--n, 1) - 1) / 2) * var(--step)); translate: -50% 0; transition: left .35s ease, translate .35s ease; }
 #mundi-root .mu-sprite > img { width: 100%; height: 100%; object-fit: contain; object-position: bottom center; }
 #mundi-root .mu-sprite.is-menu { z-index: 50 !important; }
-#mundi-root[data-layout="classic"] .mu-sprites { --slot: min(100%, calc(60vh * var(--mu-sprite-size, 1))); --edge: 0%; }
+#mundi-root[data-layout="classic"] .mu-sprites { --slot: min(100%, calc(60dvh * var(--mu-sprite-size, 1))); --edge: 0%; }
 #mundi-root[data-layout="classic"] .mu-sprite { --step: min(calc(var(--slot) * .92), max(18%, calc((100% - var(--slot)) / max(1, var(--ns) - 1))));
     left: calc(50% + (var(--ps, 0) - (var(--ns, 1) - 1) / 2) * var(--step)); }
-#mundi-root[data-mobile] .mu-sprites { --slot: min(60%, 40vh); --edge: 0%; }
+#mundi-root[data-mobile] .mu-sprites { --slot: min(60%, 40dvh); --edge: 0%; }
 /* Scenario rooms: the tile opens its settings, the round button adds/removes it */
 #mundi-root .mu-ng-room em { display: none !important; }
 #mundi-root .mu-ng-room.is-edit { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 55%, transparent), 0 8px 24px rgba(0, 0, 0, .35) !important; }

@@ -12,6 +12,11 @@
 body.mundi-open { overflow: hidden; }
 #mundi-root *, #mundi-root *::before, #mundi-root *::after { box-sizing: border-box; }
 #mundi-main { position: absolute; inset: 0; zoom: var(--mu-scale, 1); overflow: hidden; overflow: clip; }
+#mundi-root[data-mobile] {
+    top: var(--mu-vvtop, 0px); width: 100%; height: var(--mu-vvh, 100vh); height: var(--mu-vvh, 100dvh);
+    scroll-padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 60px);
+}
+#mundi-root[data-mobile] :is(input, textarea, select, [contenteditable]) { scroll-margin-bottom: 72px; }
 
 #mundi-root h1, #mundi-root h2, #mundi-root h3, #mundi-root h4 { margin: 0; color: var(--fg); line-height: 1.2; font-weight: 700; }
 #mundi-root h2 { font-size: 20px; } #mundi-root h3 { font-size: 16px; } #mundi-root h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }

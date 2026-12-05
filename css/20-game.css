@@ -62,9 +62,9 @@
 #mundi-root .mu-sprites { position: absolute; inset: 0 0 0 0; display: flex; justify-content: center; align-items: flex-end; gap: 2%; pointer-events: none; padding: 0 4%; }
 #mundi-root .mu-sprite { margin: 0; height: 88%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; max-width: calc(90% / var(--n, 1)); }
 #mundi-root .mu-sprite img { max-height: 100%; max-width: 100%; object-fit: contain; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .45)); }
-#mundi-root .mu-sprite .is-avatar { height: 46%; max-height: 46%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 18px; margin-bottom: 36vh; border: 3px solid rgba(255, 255, 255, .7); }
+#mundi-root .mu-sprite .is-avatar { height: 46%; max-height: 46%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 18px; margin-bottom: 36vh; margin-bottom: 36dvh; border: 3px solid rgba(255, 255, 255, .7); }
 #mundi-root .mu-sprite figcaption { display: none; }
-#mundi-root .mu-dialog { position: absolute; z-index: 12; left: 50%; bottom: 12px; transform: translateX(-50%); width: min(980px, calc(100% - 24px)); height: min(44vh, 440px); display: grid; grid-template-rows: 1fr auto; border-radius: 18px; overflow: hidden; background: color-mix(in srgb, var(--bg) calc(var(--mu-dialog, .8) * 100%), transparent); border: 1px solid var(--line); box-shadow: var(--shadow); backdrop-filter: blur(6px); }
+#mundi-root .mu-dialog { position: absolute; z-index: 12; left: 50%; bottom: 12px; transform: translateX(-50%); width: min(980px, calc(100% - 24px)); height: min(44vh, 440px); height: min(44dvh, 440px); display: grid; grid-template-rows: 1fr auto; border-radius: 18px; overflow: hidden; background: color-mix(in srgb, var(--bg) calc(var(--mu-dialog, .8) * 100%), transparent); border: 1px solid var(--line); box-shadow: var(--shadow); backdrop-filter: blur(6px); }
 #mundi-root .mu-log { overflow: auto; padding: 14px 18px; display: grid; gap: 12px; align-content: start; font-size: calc(15px * var(--mu-scene-text, 1)); }
 #mundi-root .mu-line { display: grid; gap: 3px; }
 #mundi-root .mu-line-head { display: flex; align-items: center; gap: 10px; min-height: 26px; }

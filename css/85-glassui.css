@@ -106,7 +106,7 @@
 #mundi-root .mu-pa-card small { font-size: 11px; opacity: .75; }
 #mundi-root .mu-pa-note { font-size: 12px; margin: 0; }
 #mundi-root .mu-pa-edit { display: grid; gap: 10px; min-height: 0; }
-#mundi-root .mu-pa-pool { display: flex; flex-wrap: wrap; gap: 6px; max-height: 46vh; overflow: auto; }
+#mundi-root .mu-pa-pool { display: flex; flex-wrap: wrap; gap: 6px; max-height: 46vh; max-height: 46dvh; overflow: auto; }
 #mundi-root .mu-pa-pool .mu-chip img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
 /* faces (Here, household, people) keep their own look; the Play as cards are glass */
 #mundi-root .mu-pa-card { background: var(--gb-bg, rgba(255, 255, 255, .08)) !important; border: 1px solid rgba(255, 255, 255, .22) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3) !important; color: var(--hud-fg) !important; }
@@ -139,7 +139,7 @@
 
 /* Help (phone app): a window in the middle, topics on the left */
 #mundi-root .mu-help-veil { z-index: 90; }
-#mundi-root .mu-help { width: min(860px, 100%); height: min(640px, calc(100vh - 40px)); grid-template-rows: auto minmax(0, 1fr); }
+#mundi-root .mu-help { width: min(860px, 100%); height: min(640px, calc(100vh - 40px)); height: min(640px, calc(100dvh - 40px)); grid-template-rows: auto minmax(0, 1fr); }
 #mundi-root .mu-help header h3 { margin: 2px 0 0; font-size: 20px; }
 #mundi-root .mu-help-body { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 14px; min-height: 0; }
 #mundi-root .mu-help-nav { display: grid; align-content: start; gap: 4px; overflow: auto; padding-right: 4px; }
@@ -152,8 +152,6 @@
 #mundi-root .mu-help-page dl { margin: 0; display: grid; gap: 10px; }
 #mundi-root .mu-help-page dt { font-weight: 800; font-size: 14px; }
 #mundi-root .mu-help-page dd { margin: 2px 0 0; line-height: 1.5; font-size: 13.5px; opacity: .88; }
-@media (max-width: 760px) { #mundi-root .mu-help-body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); } #mundi-root .mu-help-nav { grid-auto-flow: column; overflow-x: auto; } }
-
 /* the picture by the side: no frame, at the left edge, the name right under it, beside the dialogue box */
 #mundi-root .mu-sidepic { left: 6px !important; width: var(--side-w, min(26vw, 440px)) !important; display: flex !important; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 4px; pointer-events: none; }
 #mundi-root .mu-sidepic > * { pointer-events: auto; }
@@ -161,12 +159,15 @@
 #mundi-root .mu-sidepic-frame img { width: auto !important; height: auto !important; max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .45)); }
 #mundi-root .mu-sidepic-name { align-self: stretch; text-align: left !important; padding-left: 4px; font-size: 15px; }
 #mundi-root .mu-sidepic-frame { position: relative; }
-#mundi-root .mu-sidepic-frame img { max-height: calc(100vh - 230px); }
+#mundi-root .mu-sidepic-frame img { max-height: calc(100vh - 230px); max-height: calc(100dvh - 230px); }
 #mundi-root .mu-sidepic-frame:hover .mu-sidepic-x { opacity: 1; }
 
 /* Help: wider, about 4:3 */
-#mundi-root .mu-help { width: min(1040px, calc(100vw - 32px)) !important; height: min(780px, calc(100vh - 40px)) !important; }
+#mundi-root .mu-help { width: min(1040px, calc(100vw - 32px)) !important; height: min(780px, calc(100vh - 40px)) !important; height: min(780px, calc(100dvh - 40px)) !important; }
 #mundi-root .mu-help-body { grid-template-columns: 240px minmax(0, 1fr); }
+#mundi-root[data-mobile] .mu-help { width: calc(100% - 16px) !important; height: calc(100% - 16px) !important; max-height: none; }
+#mundi-root[data-mobile] .mu-help-body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+#mundi-root[data-mobile] .mu-help-nav { grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; }
 
 /* map: the place you are in sits under the clock card, not on its bottom strip */
 #mundi-root .mh-where { top: 152px !important; }

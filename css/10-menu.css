@@ -1,6 +1,7 @@
 /* Main menu, load list, settings, new game wizard */
-#mundi-root .mu-menu { position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; }
-#mundi-root .mu-menu-bg { position: absolute; inset: -20px; background-size: cover; background-position: center; filter: blur(3px) saturate(1.1); transform: scale(1.04); }
+#mundi-root .mu-menu { position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; overflow: clip; contain: layout paint; }
+#mundi-root .mu-menu-bg { position: absolute; inset: -12px; background-size: cover; background-position: center; filter: blur(3px) saturate(1.1); transform: scale(1.02); pointer-events: none; }
+#mundi-root[data-mobile] .mu-menu-bg { inset: 0; transform: none !important; animation: none !important; filter: blur(2px) saturate(1.08); }
 #mundi-root .mu-menu-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8, 12, 22, .94) 0%, rgba(8, 12, 22, .78) 42%, rgba(8, 12, 22, .25) 100%); }
 #mundi-root .mu-brand { position: relative; padding: 48px 56px 8px; }
 #mundi-root .mu-brand h1 { font-size: clamp(44px, 7vw, 76px); font-weight: 800; letter-spacing: -.02em; }

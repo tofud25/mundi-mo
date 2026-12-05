@@ -63,11 +63,9 @@
 #mundi-root .mu-good { color: var(--good); }
 #mundi-root .mu-jobrow { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 6px 0; }
 #mundi-root .mu-jobrow span { display: grid; }
-@media (max-width: 760px) {
-    #mundi-root .mu-phone { inset: 0; width: auto; height: auto; border-radius: 0; padding: 0; }
-    #mundi-root .mu-ph-screen { border-radius: 0; }
-    #mundi-root .mu-ph-status { padding: 10px 12px; }
-}
+#mundi-root[data-mobile] .mu-phone { inset: 0; width: auto; height: auto; border-radius: 0; padding: 0; }
+#mundi-root[data-mobile] .mu-ph-screen { border-radius: 0; }
+#mundi-root[data-mobile] .mu-ph-status { padding: 10px 12px; }
 /* new game: styles */
 #mundi-root .mu-styles { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
 #mundi-root .mu-style { flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 14px; text-align: left; }
@@ -78,7 +76,7 @@
 #mundi-root .mu-style-info ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px; }
 /* map: the card that opens next to a pin */
 #mundi-root .mu-pop {
-    position: absolute; z-index: 20; width: 300px; max-height: min(62vh, 520px); overflow: auto; padding: 14px 16px; display: none; gap: 8px;
+    position: absolute; z-index: 20; width: 300px; max-height: min(62vh, 520px); max-height: min(62dvh, 520px); overflow: auto; padding: 14px 16px; display: none; gap: 8px;
     background: var(--panel); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); backdrop-filter: blur(8px);
 }
 #mundi-root .mu-pop.is-open { display: grid; animation: mu-pop-in .14s ease; }
@@ -94,8 +92,8 @@
 #mundi-root .mu-pop-person img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
 #mundi-root .mu-pop .mu-acts { display: grid; gap: 6px; }
 #mundi-root .mu-pop .mu-badge { justify-self: start; }
-@media (max-width: 760px) { #mundi-root .mu-pop, #mundi-root .mu-pop.is-here { width: min(320px, calc(100% - 16px)); } }
-@media (min-width: 761px) { #mundi-root:has(.mu-phone) #mundi-toasts { right: 400px; } }
+#mundi-root[data-mobile] .mu-pop, #mundi-root[data-mobile] .mu-pop.is-here { width: min(320px, calc(100% - 16px)); }
+@media (min-width: 761px) { #mundi-root:not([data-mobile]):has(.mu-phone) #mundi-toasts { right: 400px; } }
 /* Chirp */
 #mundi-root .mu-ph-compose.is-top { position: static; border-top: 0; border-bottom: 1px solid var(--line); }
 #mundi-root .mu-ch-refresh { margin: 6px auto; font-size: 13px; }
@@ -153,7 +151,7 @@
 #mundi-root .mu-ph-chathead img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; }
 #mundi-root .mu-ph-chathead span { display: grid; line-height: 1.2; }
 #mundi-root .mu-ph-chathead small { font-size: 11px; color: var(--muted); font-weight: 600; }
-@media (max-width: 760px) { #mundi-root .mu-ph-close { margin: 6px 0 10px; } }
+#mundi-root[data-mobile] .mu-ph-close { margin: 6px 0 10px; }
 #mundi-root .mu-ph-status { padding: 6px 6px 8px 20px; } #mundi-root .mu-ph-right { margin-right: -2px; }
 
 /* ---------- plans: people in the scene, their card, the plan form ---------- */
@@ -181,7 +179,7 @@
 #mundi-root .mu-plan-row > span { flex: 1; }
 
 /* ---------- new game: scenario or world ---------- */
-#mundi-root .mu-heropick.is-modes { max-width: 820px; margin: 6vh auto 0; }
+#mundi-root .mu-heropick.is-modes { max-width: 820px; margin: 6vh auto 0; margin-top: 6dvh; }
 #mundi-root .mu-heropick.is-modes .mu-herocard { min-height: 220px; }
 #mundi-root .mu-wizard-foot .mu-as { white-space: nowrap; display: flex; align-items: center; gap: 8px; margin: 0; }
 #mundi-root .mu-wizard-foot .mu-as select { min-width: 180px; }
@@ -205,7 +203,7 @@
 #mundi-root[data-layout="classic"] .mu-dialog { top: 76px; bottom: 12px; height: auto; width: min(760px, calc(100% - 24px)); }
 #mundi-root[data-layout="classic"] .mu-sprites { right: auto; width: calc(50% - min(380px, 50% - 12px)); padding: 0 12px; justify-content: center; }
 #mundi-root[data-layout="classic"] .mu-sprite { height: 80%; max-width: calc(100% / var(--n, 1)); }
-#mundi-root[data-layout="classic"] .mu-sprite .is-avatar { margin-bottom: 20vh; height: 46%; }
+#mundi-root[data-layout="classic"] .mu-sprite .is-avatar { margin-bottom: 20vh; margin-bottom: 20dvh; height: 46%; }
 #mundi-root[data-layout="classic"] .mu-people { left: 12px; transform: none; max-width: calc(50% - 400px); justify-content: flex-start; }
 /* Visual novel without the box: the text sits over the scene. */
 #mundi-root[data-layout="vn"][data-vn="nobox"] .mu-dialog,
@@ -217,8 +215,8 @@
 #mundi-root[data-layout="vn"][data-vn="nobox"] .mu-composer,
 #mundi-root[data-layout="vn"][data-vn="subtitle"] .mu-composer { border-top: 0; border-radius: var(--r); background: color-mix(in srgb, var(--panel) 88%, transparent); }
 /* Subtitles: only her last line, centered under her, like a film subtitle. */
-#mundi-root[data-layout="vn"][data-vn="subtitle"] .mu-dialog { height: auto; max-height: 52vh; grid-template-rows: minmax(0, auto) auto; }
-#mundi-root[data-layout="vn"][data-vn="subtitle"] .mu-log { max-height: 34vh; text-align: center; font-size: calc(18px * var(--mu-scene-text, 1)); padding-bottom: 8px; }
+#mundi-root[data-layout="vn"][data-vn="subtitle"] .mu-dialog { height: auto; max-height: 52vh; max-height: 52dvh; grid-template-rows: minmax(0, auto) auto; }
+#mundi-root[data-layout="vn"][data-vn="subtitle"] .mu-log { max-height: 34vh; max-height: 34dvh; text-align: center; font-size: calc(18px * var(--mu-scene-text, 1)); padding-bottom: 8px; }
 #mundi-root[data-layout="vn"][data-vn="subtitle"] .mu-line-head { justify-content: center; }
 #mundi-root[data-layout="vn"][data-vn="subtitle"] .mu-line-tools { margin-left: 0; }
 #mundi-root[data-layout="vn"][data-vn="subtitle"] .mu-log > p.mu-muted { display: none; }
@@ -234,13 +232,11 @@
 #mundi-root .mu-layout > i.is-vn u { left: 10%; right: 10%; bottom: 6px; height: 34%; }
 #mundi-root .mu-layout > i.is-classic b { left: 6%; }
 #mundi-root .mu-layout > i.is-classic u { left: 30%; right: 12%; top: 6px; bottom: 6px; }
-@media (max-width: 760px) {
-    #mundi-root[data-layout="classic"] .mu-dialog { width: calc(100% - 16px); }
-    #mundi-root[data-layout="classic"] .mu-sprites { display: none; }
-}
+#mundi-root[data-mobile="port"][data-layout="classic"] .mu-dialog { width: calc(100% - 16px); }
+#mundi-root[data-mobile="port"][data-layout="classic"] .mu-sprites { display: none; }
 
 /* ---------- Load: worlds and scenarios ---------- */
-#mundi-root .mu-saves { max-height: calc(100vh - 220px); grid-template-rows: auto 1fr auto; }
+#mundi-root .mu-saves { max-height: calc(100vh - 220px); max-height: calc(100dvh - 220px); grid-template-rows: auto 1fr auto; }
 #mundi-root .mu-saves-bar { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
 #mundi-root .mu-saves-bar .mu-search { max-width: 240px; }
 #mundi-root .mu-saves-list { overflow: auto; min-height: 0; }
@@ -257,7 +253,7 @@
 #mundi-root .mu-switch-row input { width: 18px; height: 18px; }
 #mundi-root .mu-worldcfg .mu-settings-layout { max-width: 1120px; }
 #mundi-root .mu-wc-people { display: grid; grid-template-columns: 240px 1fr; gap: 16px; min-height: 0; }
-#mundi-root .mu-wc-list { display: grid; gap: 6px; align-content: start; max-height: calc(100vh - 220px); overflow: auto; padding-right: 4px; }
+#mundi-root .mu-wc-list { display: grid; gap: 6px; align-content: start; max-height: calc(100vh - 220px); max-height: calc(100dvh - 220px); overflow: auto; padding-right: 4px; }
 #mundi-root .mu-wc-list > .mu-primary { display: flex; align-items: center; justify-content: center; gap: 6px; }
 #mundi-root .mu-wc-row { justify-content: flex-start; display: flex; gap: 10px; align-items: center; text-align: left; padding: 6px 8px; }
 #mundi-root .mu-wc-row.is-on { border-color: var(--accent); background: var(--bh); }
@@ -275,7 +271,7 @@
 #mundi-root .mu-wc-books { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px; }
 #mundi-root .mu-wc-recap { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--ri); }
 #mundi-root .mu-wc-recap p { margin: 4px 0 0; }
-@media (max-width: 760px) { #mundi-root .mu-wc-people { grid-template-columns: 1fr; } }
+#mundi-root[data-mobile] .mu-wc-people { grid-template-columns: 1fr; }
 
 /* ---------- Add-ons ---------- */
 #mundi-root .mu-addons { display: grid; gap: 12px; }
@@ -327,7 +323,7 @@
 #mundi-root .mu-cw-inline > button { margin-bottom: 4px; }
 #mundi-root .mu-cw-spacer { flex: 1; }
 #mundi-root .mu-cw-master { display: grid; grid-template-columns: 230px 1fr; gap: 16px; min-width: 0; }
-#mundi-root .mu-cw-list { display: grid; gap: 6px; align-content: start; max-height: calc(100vh - 230px); overflow: auto; padding-right: 4px; }
+#mundi-root .mu-cw-list { display: grid; gap: 6px; align-content: start; max-height: calc(100vh - 230px); max-height: calc(100dvh - 230px); overflow: auto; padding-right: 4px; }
 #mundi-root .mu-cw-list > .mu-primary { display: flex; gap: 6px; align-items: center; justify-content: center; }
 #mundi-root .mu-cw-row { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; text-align: left; padding: 6px 10px; justify-items: start; }
 #mundi-root .mu-cw-row > b, #mundi-root .mu-cw-row > small { grid-column: 2; }
@@ -373,9 +369,9 @@
 #mundi-root .mu-me-tools button.is-on { border-color: var(--accent); background: var(--bh); }
 #mundi-root .mu-me-tools select { width: auto; }
 #mundi-root .mu-me-zoom { margin-left: auto; display: flex; gap: 4px; }
-#mundi-root .mu-me-stage { overflow: auto; border: 1px solid var(--line); border-radius: var(--ri); background: #0b0f18; max-height: min(64vh, 680px); overscroll-behavior: contain; }
+#mundi-root .mu-me-stage { overflow: auto; border: 1px solid var(--line); border-radius: var(--ri); background: #0b0f18; max-height: min(64vh, 680px); max-height: min(64dvh, 680px); overscroll-behavior: contain; touch-action: pan-x pan-y; }
 #mundi-root .mu-me-stage.is-place, #mundi-root .mu-me-stage.is-link, #mundi-root .mu-me-stage.is-homes { cursor: crosshair; }
-#mundi-root .mu-me-img { position: relative; background-size: 100% 100%; user-select: none; touch-action: none; }
+#mundi-root .mu-me-img { position: relative; background-size: 100% 100%; user-select: none; touch-action: pan-x pan-y; }
 #mundi-root .mu-me-pin { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: grab; z-index: 2; touch-action: none; }
 #mundi-root .mu-me-pin .dot { width: 14px; height: 14px; border-radius: 50%; background: #10162a; border: 3px solid var(--accent); box-shadow: 0 0 0 2px rgba(0, 0, 0, .55); display: grid; place-items: center; }
 #mundi-root .mu-me-pin.is-link .dot { width: 24px; height: 24px; border-radius: 7px; background: var(--accent); color: #fff; border-color: #fff; }

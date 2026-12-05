@@ -109,7 +109,7 @@
 #mundi-root .mu-swatch, #mundi-root .mu-swatch:hover:not(:disabled) { width: 36px; height: 36px; padding: 0; border-radius: 50%; background: var(--c); border: 3px solid var(--bg2); box-shadow: 0 0 0 1px var(--line); }
 #mundi-root .mu-swatch.is-sel { box-shadow: 0 0 0 3px var(--c); }
 /* the "things to do" panel under the HUD */
-#mundi-root .mu-dock { position: absolute; z-index: 21; top: 84px; bottom: calc(min(44vh, 440px) + 24px); margin: auto 0; height: fit-content; right: 12px; left: auto; width: 280px; max-height: calc(100% - min(44vh, 440px) - 108px); display: grid; grid-template-rows: auto 1fr; overflow: hidden;
+#mundi-root .mu-dock { position: absolute; z-index: 21; top: 84px; bottom: calc(min(44vh, 440px) + 24px); bottom: calc(min(44dvh, 440px) + 24px); margin: auto 0; height: fit-content; right: 12px; left: auto; width: 280px; max-height: calc(100% - min(44vh, 440px) - 108px); max-height: calc(100% - min(44dvh, 440px) - 108px); display: grid; grid-template-rows: auto 1fr; overflow: hidden;
     background: var(--panel); border: 2px solid var(--pe); box-shadow: 0 0 0 1px var(--line), var(--shadow); border-radius: var(--r); }
 #mundi-root .mu-dock-head, #mundi-root .mu-dock-head:hover:not(:disabled) { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; justify-items: start; gap: 0 8px; padding: 10px 12px; border: 0; border-radius: 0; background: none; box-shadow: none; text-align: left; }
 #mundi-root .mu-dock-head b { font-size: 14px; }
@@ -123,7 +123,8 @@
 #mundi-root .mu-dock-act.is-work { border-color: var(--accent); }
 #mundi-root.hud-autohide .mu-dock { opacity: .15; transition: opacity .25s; }
 #mundi-root.hud-autohide .mu-dock:hover, #mundi-root.hud-autohide .mu-dock:focus-within { opacity: 1; }
-@media (max-width: 760px) { #mundi-root .mu-dock { top: auto; bottom: 64px; margin: 0; width: calc(100% - 16px); left: 8px; right: auto; max-height: 38vh; } #mundi-root .mu-dock:not(.is-open) { width: auto; } }
+#mundi-root[data-mobile="port"] .mu-dock { top: auto; bottom: 64px; margin: 0; width: calc(100% - 16px); left: 8px; right: auto; max-height: 38vh; max-height: 38dvh; }
+#mundi-root[data-mobile="port"] .mu-dock:not(.is-open) { width: auto; }
 
 /* Mundi's own form controls: not SillyTavern's styling (its sliders, checkboxes and text shadows) */
 #mundi-root, #mundi-root *:not(.mu-native *):not(.mu-native) { text-shadow: none; }

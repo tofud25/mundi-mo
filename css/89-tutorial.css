@@ -1,5 +1,5 @@
 /* ---------- the tour (Stella): the step's element lit, the rest dimmed ---------- */
-#mundi-root .mu-tut { position: fixed; inset: 0; z-index: 200; pointer-events: none; --x: 50vw; --y: 50vh; --w: 0px; --h: 0px; }
+#mundi-root .mu-tut { position: fixed; inset: 0; z-index: 200; pointer-events: none; --x: 50vw; --y: 50vh; --y: 50dvh; --w: 0px; --h: 0px; }
 #mundi-root .mu-tut-shade { position: fixed; background: rgba(4, 8, 18, .62); pointer-events: auto; transition: all .25s ease; }
 #mundi-root .mu-tut-shade.is-all { inset: 0; }
 #mundi-root .mu-tut:not(.has-target) .mu-tut-shade:not(.is-all) { display: none; }
@@ -36,10 +36,13 @@
 #mundi-root .mu-tut-welcome .mu-row { gap: 8px; margin-bottom: 8px; }
 #mundi-root .mu-tut-settings { margin-bottom: 18px; }
 #mundi-root .mu-tut-settings .mu-row { gap: 6px; flex-wrap: wrap; }
-@media (max-width: 760px) { #mundi-root .mu-tut-box { grid-template-columns: 80px 1fr; } #mundi-root .mu-tut-box img { width: 90px; height: 140px; } #mundi-root .mu-tut-welcome { grid-template-columns: 1fr; } #mundi-root .mu-tut-welcome-pic { display: none; } }
+#mundi-root[data-mobile="port"] .mu-tut-box { grid-template-columns: 80px 1fr; }
+#mundi-root[data-mobile="port"] .mu-tut-box img { width: 90px; height: 140px; }
+#mundi-root[data-mobile="port"] .mu-tut-welcome { grid-template-columns: 1fr; }
+#mundi-root[data-mobile="port"] .mu-tut-welcome-pic { display: none; }
 /* a phone sideways: a smaller Stella beside the text, and the whole window fits the short screen */
 #mundi-root[data-mobile="land"] .mu-tut-welcome { grid-template-columns: 130px minmax(0, 1fr); align-items: center; max-height: calc(100% - 16px) !important; padding: 14px 18px !important; }
 #mundi-root[data-mobile="land"] .mu-tut-welcome-pic { display: block; width: 140px; max-height: 330px; object-fit: contain; object-position: bottom; margin: -20px 0 -20px -16px; }
 #mundi-root[data-mobile="land"] .mu-tut-welcome h3 { font-size: 20px; }
 #mundi-root[data-mobile="land"] .mu-tut-welcome p { margin-bottom: 8px; line-height: 1.4; }
-#mundi-root[data-mobile="land"] .mu-tut-welcome > :not(img) { max-height: calc(100vh - 60px); overflow: auto; }
+#mundi-root[data-mobile="land"] .mu-tut-welcome > :not(img) { max-height: calc(100vh - 60px); max-height: calc(100dvh - 60px); overflow: auto; }

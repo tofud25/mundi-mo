@@ -12,6 +12,11 @@
 body.mundi-open { overflow: hidden; }
 #mundi-root *, #mundi-root *::before, #mundi-root *::after { box-sizing: border-box; }
 #mundi-main { position: absolute; inset: 0; zoom: var(--mu-scale, 1); overflow: hidden; overflow: clip; }
+#mundi-root[data-mobile] {
+    top: var(--mu-vvtop, 0px); width: 100%; height: var(--mu-vvh, 100vh); height: var(--mu-vvh, 100dvh);
+    scroll-padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 60px);
+}
+#mundi-root[data-mobile] :is(input, textarea, select, [contenteditable]) { scroll-margin-bottom: 72px; }
 
 #mundi-root h1, #mundi-root h2, #mundi-root h3, #mundi-root h4 { margin: 0; color: var(--fg); line-height: 1.2; font-weight: 700; }
 #mundi-root h2 { font-size: 20px; } #mundi-root h3 { font-size: 16px; } #mundi-root h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
@@ -64,8 +69,9 @@ body.mundi-open { overflow: hidden; }
 @keyframes mu-in { from { opacity: 0; transform: translateY(-6px); } }
 @media (prefers-reduced-motion: reduce) { #mundi-root *, #mundi-root *::before, #mundi-root *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 /* Main menu, load list, settings, new game wizard */
-#mundi-root .mu-menu { position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; }
-#mundi-root .mu-menu-bg { position: absolute; inset: -20px; background-size: cover; background-position: center; filter: blur(3px) saturate(1.1); transform: scale(1.04); }
+#mundi-root .mu-menu { position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; overflow: clip; contain: layout paint; }
+#mundi-root .mu-menu-bg { position: absolute; inset: -12px; background-size: cover; background-position: center; filter: blur(3px) saturate(1.1); transform: scale(1.02); pointer-events: none; }
+#mundi-root[data-mobile] .mu-menu-bg { inset: 0; transform: none !important; animation: none !important; filter: blur(2px) saturate(1.08); }
 #mundi-root .mu-menu-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8, 12, 22, .94) 0%, rgba(8, 12, 22, .78) 42%, rgba(8, 12, 22, .25) 100%); }
 #mundi-root .mu-brand { position: relative; padding: 48px 56px 8px; }
 #mundi-root .mu-brand h1 { font-size: clamp(44px, 7vw, 76px); font-weight: 800; letter-spacing: -.02em; }
@@ -205,9 +211,9 @@ body.mundi-open { overflow: hidden; }
 #mundi-root .mu-sprites { position: absolute; inset: 0 0 0 0; display: flex; justify-content: center; align-items: flex-end; gap: 2%; pointer-events: none; padding: 0 4%; }
 #mundi-root .mu-sprite { margin: 0; height: 88%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; max-width: calc(90% / var(--n, 1)); }
 #mundi-root .mu-sprite img { max-height: 100%; max-width: 100%; object-fit: contain; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .45)); }
-#mundi-root .mu-sprite .is-avatar { height: 46%; max-height: 46%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 18px; margin-bottom: 36vh; border: 3px solid rgba(255, 255, 255, .7); }
+#mundi-root .mu-sprite .is-avatar { height: 46%; max-height: 46%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 18px; margin-bottom: 36vh; margin-bottom: 36dvh; border: 3px solid rgba(255, 255, 255, .7); }
 #mundi-root .mu-sprite figcaption { display: none; }
-#mundi-root .mu-dialog { position: absolute; z-index: 12; left: 50%; bottom: 12px; transform: translateX(-50%); width: min(980px, calc(100% - 24px)); height: min(44vh, 440px); display: grid; grid-template-rows: 1fr auto; border-radius: 18px; overflow: hidden; background: color-mix(in srgb, var(--bg) calc(var(--mu-dialog, .8) * 100%), transparent); border: 1px solid var(--line); box-shadow: var(--shadow); backdrop-filter: blur(6px); }
+#mundi-root .mu-dialog { position: absolute; z-index: 12; left: 50%; bottom: 12px; transform: translateX(-50%); width: min(980px, calc(100% - 24px)); height: min(44vh, 440px); height: min(44dvh, 440px); display: grid; grid-template-rows: 1fr auto; border-radius: 18px; overflow: hidden; background: color-mix(in srgb, var(--bg) calc(var(--mu-dialog, .8) * 100%), transparent); border: 1px solid var(--line); box-shadow: var(--shadow); backdrop-filter: blur(6px); }
 #mundi-root .mu-log { overflow: auto; padding: 14px 18px; display: grid; gap: 12px; align-content: start; font-size: calc(15px * var(--mu-scene-text, 1)); }
 #mundi-root .mu-line { display: grid; gap: 3px; }
 #mundi-root .mu-line-head { display: flex; align-items: center; gap: 10px; min-height: 26px; }
@@ -330,7 +336,7 @@ body.mundi-open { overflow: hidden; }
 #mundi-root .mu-photo:hover img { transform: scale(1.04); }
 #mundi-root .mu-lightbox { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; padding: 24px 64px; background: rgba(4, 6, 12, .92); }
 #mundi-root .mu-lightbox figure { margin: 0; display: grid; gap: 10px; justify-items: center; max-width: 100%; max-height: 100%; min-height: 0; }
-#mundi-root .mu-lightbox img { max-width: 100%; max-height: calc(100vh - 150px); object-fit: contain; border-radius: 8px; box-shadow: var(--shadow); }
+#mundi-root .mu-lightbox img { max-width: 100%; max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); object-fit: contain; border-radius: 8px; box-shadow: var(--shadow); }
 #mundi-root .mu-lightbox figcaption { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; justify-content: center; color: #eef1f8; max-width: 760px; text-align: center; }
 #mundi-root .mu-lightbox figcaption span { color: #c9cfdd; font-size: 13px; }
 #mundi-root .mu-lightbox a { color: var(--accent); font-size: 13px; }
@@ -339,21 +345,21 @@ body.mundi-open { overflow: hidden; }
 #mundi-root .mu-lb-nav.is-prev { left: 12px; } #mundi-root .mu-lb-nav.is-next { right: 12px; }
 #mundi-root .mu-lb-close { top: 12px; right: 12px; width: 40px; height: 40px; padding: 0; }
 
-@media (max-width: 760px) {
-    #mundi-root .mu-lib-switches { margin-left: 0; width: 100%; }
-    #mundi-root .mu-lib-tabs { padding: 8px 12px 0; }
-    #mundi-root .mu-lib-body { grid-template-columns: 1fr; padding: 8px 12px 12px; }
-    #mundi-root .mu-library.has-sel .mu-lib-list { display: none; }
-    #mundi-root .mu-library:not(.has-sel) .mu-lib-body:not(.is-single) .mu-lib-detail { display: none; }
-    #mundi-root .mu-lib-back { display: inline-flex; }
-    #mundi-root .mu-lib-detail { padding: 14px; }
-    #mundi-root .mu-lib-savebar { bottom: -14px; }
-    #mundi-root .mu-gal-body { padding: 12px; }
-    #mundi-root .mu-albums { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    #mundi-root .mu-photos { grid-template-columns: repeat(3, 1fr); gap: 4px; }
-    #mundi-root .mu-lightbox { padding: 56px 8px 24px; }
-    #mundi-root .mu-lb-nav { top: auto; bottom: 14px; transform: none; height: 44px; }
-}
+#mundi-root[data-mobile] .mu-lib-switches { margin-left: 0; width: 100%; }
+#mundi-root[data-mobile] .mu-lib-tabs { padding: 8px 12px 0; }
+#mundi-root[data-mobile] .mu-lib-body { padding: 8px 12px 12px; }
+#mundi-root[data-mobile="land"] .mu-lib-body { grid-template-columns: 260px 1fr; }
+#mundi-root[data-mobile="port"] .mu-lib-body { grid-template-columns: 1fr; }
+#mundi-root[data-mobile="port"] .mu-library.has-sel .mu-lib-list { display: none; }
+#mundi-root[data-mobile="port"] .mu-library:not(.has-sel) .mu-lib-body:not(.is-single) .mu-lib-detail { display: none; }
+#mundi-root[data-mobile="port"] .mu-lib-back { display: inline-flex; }
+#mundi-root[data-mobile] .mu-lib-detail { padding: 14px; }
+#mundi-root[data-mobile] .mu-lib-savebar { bottom: -14px; }
+#mundi-root[data-mobile] .mu-gal-body { padding: 12px; }
+#mundi-root[data-mobile] .mu-albums { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+#mundi-root[data-mobile] .mu-photos { grid-template-columns: repeat(3, 1fr); gap: 4px; }
+#mundi-root[data-mobile] .mu-lightbox { padding: 56px 8px 24px; }
+#mundi-root[data-mobile] .mu-lb-nav { top: auto; bottom: 14px; transform: none; height: 44px; }
 #mundi-root .mu-lib-grid .mu-field { min-width: 0; align-content: start; }
 
 /* selection, favorites, folders */
@@ -531,24 +537,21 @@ body.mundi-open { overflow: hidden; }
 /* the AI response settings are one tall column in SillyTavern: two columns here */
 #mundi-root #left-nav-panel.mu-native .scrollableInner { columns: 2 420px; column-gap: 24px; }
 #mundi-root #left-nav-panel.mu-native .scrollableInner > * { break-inside: avoid; }
-#mundi-root #right-nav-panel.mu-native { min-height: 70vh !important; }
+#mundi-root #right-nav-panel.mu-native { min-height: 70vh !important; min-height: 70dvh !important; }
 
-@media (max-width: 760px) {
-    #mundi-toasts { top: 64px; right: 12px; }
-    #mundi-root .mu-lib-body.is-grid { grid-template-columns: 1fr; }
-    #mundi-root .mu-lib-list.is-grid .mu-lib-items { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    #mundi-root .mu-create { grid-template-columns: 1fr; }
-    #mundi-root .mu-crop-stage { margin: 0 auto; }
-    #mundi-root .mu-settings-layout:has(.is-native) { grid-template-columns: 1fr; }
-    #mundi-root .mu-expr-grid { grid-template-columns: repeat(3, 1fr); }
-}
+#mundi-root[data-mobile="port"] .mu-lib-body.is-grid { grid-template-columns: 1fr; }
+#mundi-root[data-mobile] .mu-lib-list.is-grid .mu-lib-items { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+#mundi-root[data-mobile] .mu-create { grid-template-columns: 1fr; }
+#mundi-root[data-mobile] .mu-crop-stage { margin: 0 auto; }
+#mundi-root[data-mobile] .mu-settings-layout:has(.is-native) { grid-template-columns: 1fr; }
+#mundi-root[data-mobile] .mu-expr-grid { grid-template-columns: repeat(3, 1fr); }
 #mundi-root .mu-settings-body, #mundi-root .mu-native-wrap, #mundi-root .mu-native-host, #mundi-root .mu-lib-body > * { min-width: 0; }
 #mundi-root .mu-native-host { width: 100%; overflow-x: auto; }
 /* backgrounds tab */
 #mundi-root .mu-lib-list.is-bgs .mu-lib-items { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 #mundi-root .mu-lib-list.is-bgs .mu-lib-item img, #mundi-root .mu-lib-list.is-bgs .mu-lib-item .mu-lib-thumb { aspect-ratio: 16 / 10; }
 #mundi-root .mu-lib-list.is-bgs .mu-lib-item > span { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#mundi-root .mu-bg-big { width: 100%; max-height: 52vh; object-fit: contain; border-radius: 10px; background: #000; }
+#mundi-root .mu-bg-big { width: 100%; max-height: 52vh; max-height: 52dvh; object-fit: contain; border-radius: 10px; background: #000; }
 
 /* one width for every settings page: Mundi's own tabs and SillyTavern's panels line up the same way */
 #mundi-root .mu-settings-layout, #mundi-root .mu-settings-layout:has(.is-native) { max-width: 1320px; grid-template-columns: 230px minmax(0, 1fr); }
@@ -560,13 +563,13 @@ body.mundi-open { overflow: hidden; }
 #mundi-root .mu-settings-body.is-native h3, #mundi-root .mu-settings-body.is-native h4 { margin: 14px 0 8px; }
 /* the world creator uses the whole screen instead of a narrow box */
 #mundi-root .mu-cw-layout { max-width: 1600px; grid-template-columns: 220px minmax(0, 1fr); }
-@media (max-width: 760px) { #mundi-root .mu-settings-layout, #mundi-root .mu-settings-layout:has(.is-native), #mundi-root .mu-cw-layout { grid-template-columns: 1fr; } }
+#mundi-root[data-mobile] .mu-settings-layout, #mundi-root[data-mobile] .mu-settings-layout:has(.is-native), #mundi-root[data-mobile] .mu-cw-layout { grid-template-columns: 1fr; }
 
 /* AI response settings: sliders on the left, the prompt list on the right */
 #mundi-root .mu-native-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 #mundi-root .mu-native-cols:not(:has(.mu-native-side .mu-native)) { grid-template-columns: minmax(0, 1fr); }
 #mundi-root .mu-native-cols:not(:has(.mu-native-side .mu-native)) .mu-native-side { display: none; }
-#mundi-root .mu-native-side { position: sticky; top: 0; max-height: calc(100vh - 140px); overflow: auto; }
+#mundi-root .mu-native-side { position: sticky; top: 0; max-height: calc(100vh - 140px); max-height: calc(100dvh - 140px); overflow: auto; }
 #mundi-root .mu-native-side #completion_prompt_manager { display: block !important; margin: 0; }
 #mundi-root .mu-settings-layout:has(.mu-native-cols) { max-width: 1320px; }
 @media (max-width: 1100px) { #mundi-root .mu-native-cols { grid-template-columns: minmax(0, 1fr); } #mundi-root .mu-native-side { position: static; max-height: none; } }
@@ -637,11 +640,9 @@ body.mundi-open { overflow: hidden; }
 #mundi-root .mu-good { color: var(--good); }
 #mundi-root .mu-jobrow { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 6px 0; }
 #mundi-root .mu-jobrow span { display: grid; }
-@media (max-width: 760px) {
-    #mundi-root .mu-phone { inset: 0; width: auto; height: auto; border-radius: 0; padding: 0; }
-    #mundi-root .mu-ph-screen { border-radius: 0; }
-    #mundi-root .mu-ph-status { padding: 10px 12px; }
-}
+#mundi-root[data-mobile] .mu-phone { inset: 0; width: auto; height: auto; border-radius: 0; padding: 0; }
+#mundi-root[data-mobile] .mu-ph-screen { border-radius: 0; }
+#mundi-root[data-mobile] .mu-ph-status { padding: 10px 12px; }
 /* new game: styles */
 #mundi-root .mu-styles { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
 #mundi-root .mu-style { flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 14px; text-align: left; }
@@ -652,7 +653,7 @@ body.mundi-open { overflow: hidden; }
 #mundi-root .mu-style-info ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px; }
 /* map: the card that opens next to a pin */
 #mundi-root .mu-pop {
-    position: absolute; z-index: 20; width: 300px; max-height: min(62vh, 520px); overflow: auto; padding: 14px 16px; display: none; gap: 8px;
+    position: absolute; z-index: 20; width: 300px; max-height: min(62vh, 520px); max-height: min(62dvh, 520px); overflow: auto; padding: 14px 16px; display: none; gap: 8px;
     background: var(--panel); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); backdrop-filter: blur(8px);
 }
 #mundi-root .mu-pop.is-open { display: grid; animation: mu-pop-in .14s ease; }
@@ -668,8 +669,8 @@ body.mundi-open { overflow: hidden; }
 #mundi-root .mu-pop-person img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
 #mundi-root .mu-pop .mu-acts { display: grid; gap: 6px; }
 #mundi-root .mu-pop .mu-badge { justify-self: start; }
-@media (max-width: 760px) { #mundi-root .mu-pop, #mundi-root .mu-pop.is-here { width: min(320px, calc(100% - 16px)); } }
-@media (min-width: 761px) { #mundi-root:has(.mu-phone) #mundi-toasts { right: 400px; } }
+#mundi-root[data-mobile] .mu-pop, #mundi-root[data-mobile] .mu-pop.is-here { width: min(320px, calc(100% - 16px)); }
+@media (min-width: 761px) { #mundi-root:not([data-mobile]):has(.mu-phone) #mundi-toasts { right: 400px; } }
 /* Chirp */
 #mundi-root .mu-ph-compose.is-top { position: static; border-top: 0; border-bottom: 1px solid var(--line); }
 #mundi-root .mu-ch-refresh { margin: 6px auto; font-size: 13px; }
@@ -727,7 +728,7 @@ body.mundi-open { overflow: hidden; }
 #mundi-root .mu-ph-chathead img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; }
 #mundi-root .mu-ph-chathead span { display: grid; line-height: 1.2; }
 #mundi-root .mu-ph-chathead small { font-size: 11px; color: var(--muted); font-weight: 600; }
-@media (max-width: 760px) { #mundi-root .mu-ph-close { margin: 6px 0 10px; } }
+#mundi-root[data-mobile] .mu-ph-close { margin: 6px 0 10px; }
 #mundi-root .mu-ph-status { padding: 6px 6px 8px 20px; } #mundi-root .mu-ph-right { margin-right: -2px; }
 
 /* ---------- plans: people in the scene, their card, the plan form ---------- */
@@ -755,7 +756,7 @@ body.mundi-open { overflow: hidden; }
 #mundi-root .mu-plan-row > span { flex: 1; }
 
 /* ---------- new game: scenario or world ---------- */
-#mundi-root .mu-heropick.is-modes { max-width: 820px; margin: 6vh auto 0; }
+#mundi-root .mu-heropick.is-modes { max-width: 820px; margin: 6vh auto 0; margin-top: 6dvh; }
 #mundi-root .mu-heropick.is-modes .mu-herocard { min-height: 220px; }
 #mundi-root .mu-wizard-foot .mu-as { white-space: nowrap; display: flex; align-items: center; gap: 8px; margin: 0; }
 #mundi-root .mu-wizard-foot .mu-as select { min-width: 180px; }
@@ -779,7 +780,7 @@ body.mundi-open { overflow: hidden; }
 #mundi-root[data-layout="classic"] .mu-dialog { top: 76px; bottom: 12px; height: auto; width: min(760px, calc(100% - 24px)); }
 #mundi-root[data-layout="classic"] .mu-sprites { right: auto; width: calc(50% - min(380px, 50% - 12px)); padding: 0 12px; justify-content: center; }
 #mundi-root[data-layout="classic"] .mu-sprite { height: 80%; max-width: calc(100% / var(--n, 1)); }
-#mundi-root[data-layout="classic"] .mu-sprite .is-avatar { margin-bottom: 20vh; height: 46%; }
+#mundi-root[data-layout="classic"] .mu-sprite .is-avatar { margin-bottom: 20vh; margin-bottom: 20dvh; height: 46%; }
 #mundi-root[data-layout="classic"] .mu-people { left: 12px; transform: none; max-width: calc(50% - 400px); justify-content: flex-start; }
 /* Visual novel without the box: the text sits over the scene. */
 #mundi-root[data-layout="vn"][data-vn="nobox"] .mu-dialog,
@@ -791,8 +792,8 @@ body.mundi-open { overflow: hidden; }
 #mundi-root[data-layout="vn"][data-vn="nobox"] .mu-composer,
 #mundi-root[data-layout="vn"][data-vn="subtitle"] .mu-composer { border-top: 0; border-radius: var(--r); background: color-mix(in srgb, var(--panel) 88%, transparent); }
 /* Subtitles: only her last line, centered under her, like a film subtitle. */
-#mundi-root[data-layout="vn"][data-vn="subtitle"] .mu-dialog { height: auto; max-height: 52vh; grid-template-rows: minmax(0, auto) auto; }
-#mundi-root[data-layout="vn"][data-vn="subtitle"] .mu-log { max-height: 34vh; text-align: center; font-size: calc(18px * var(--mu-scene-text, 1)); padding-bottom: 8px; }
+#mundi-root[data-layout="vn"][data-vn="subtitle"] .mu-dialog { height: auto; max-height: 52vh; max-height: 52dvh; grid-template-rows: minmax(0, auto) auto; }
+#mundi-root[data-layout="vn"][data-vn="subtitle"] .mu-log { max-height: 34vh; max-height: 34dvh; text-align: center; font-size: calc(18px * var(--mu-scene-text, 1)); padding-bottom: 8px; }
 #mundi-root[data-layout="vn"][data-vn="subtitle"] .mu-line-head { justify-content: center; }
 #mundi-root[data-layout="vn"][data-vn="subtitle"] .mu-line-tools { margin-left: 0; }
 #mundi-root[data-layout="vn"][data-vn="subtitle"] .mu-log > p.mu-muted { display: none; }
@@ -808,13 +809,11 @@ body.mundi-open { overflow: hidden; }
 #mundi-root .mu-layout > i.is-vn u { left: 10%; right: 10%; bottom: 6px; height: 34%; }
 #mundi-root .mu-layout > i.is-classic b { left: 6%; }
 #mundi-root .mu-layout > i.is-classic u { left: 30%; right: 12%; top: 6px; bottom: 6px; }
-@media (max-width: 760px) {
-    #mundi-root[data-layout="classic"] .mu-dialog { width: calc(100% - 16px); }
-    #mundi-root[data-layout="classic"] .mu-sprites { display: none; }
-}
+#mundi-root[data-mobile="port"][data-layout="classic"] .mu-dialog { width: calc(100% - 16px); }
+#mundi-root[data-mobile="port"][data-layout="classic"] .mu-sprites { display: none; }
 
 /* ---------- Load: worlds and scenarios ---------- */
-#mundi-root .mu-saves { max-height: calc(100vh - 220px); grid-template-rows: auto 1fr auto; }
+#mundi-root .mu-saves { max-height: calc(100vh - 220px); max-height: calc(100dvh - 220px); grid-template-rows: auto 1fr auto; }
 #mundi-root .mu-saves-bar { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
 #mundi-root .mu-saves-bar .mu-search { max-width: 240px; }
 #mundi-root .mu-saves-list { overflow: auto; min-height: 0; }
@@ -831,7 +830,7 @@ body.mundi-open { overflow: hidden; }
 #mundi-root .mu-switch-row input { width: 18px; height: 18px; }
 #mundi-root .mu-worldcfg .mu-settings-layout { max-width: 1120px; }
 #mundi-root .mu-wc-people { display: grid; grid-template-columns: 240px 1fr; gap: 16px; min-height: 0; }
-#mundi-root .mu-wc-list { display: grid; gap: 6px; align-content: start; max-height: calc(100vh - 220px); overflow: auto; padding-right: 4px; }
+#mundi-root .mu-wc-list { display: grid; gap: 6px; align-content: start; max-height: calc(100vh - 220px); max-height: calc(100dvh - 220px); overflow: auto; padding-right: 4px; }
 #mundi-root .mu-wc-list > .mu-primary { display: flex; align-items: center; justify-content: center; gap: 6px; }
 #mundi-root .mu-wc-row { justify-content: flex-start; display: flex; gap: 10px; align-items: center; text-align: left; padding: 6px 8px; }
 #mundi-root .mu-wc-row.is-on { border-color: var(--accent); background: var(--bh); }
@@ -849,7 +848,7 @@ body.mundi-open { overflow: hidden; }
 #mundi-root .mu-wc-books { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px; }
 #mundi-root .mu-wc-recap { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--ri); }
 #mundi-root .mu-wc-recap p { margin: 4px 0 0; }
-@media (max-width: 760px) { #mundi-root .mu-wc-people { grid-template-columns: 1fr; } }
+#mundi-root[data-mobile] .mu-wc-people { grid-template-columns: 1fr; }
 
 /* ---------- Add-ons ---------- */
 #mundi-root .mu-addons { display: grid; gap: 12px; }
@@ -901,7 +900,7 @@ body.mundi-open { overflow: hidden; }
 #mundi-root .mu-cw-inline > button { margin-bottom: 4px; }
 #mundi-root .mu-cw-spacer { flex: 1; }
 #mundi-root .mu-cw-master { display: grid; grid-template-columns: 230px 1fr; gap: 16px; min-width: 0; }
-#mundi-root .mu-cw-list { display: grid; gap: 6px; align-content: start; max-height: calc(100vh - 230px); overflow: auto; padding-right: 4px; }
+#mundi-root .mu-cw-list { display: grid; gap: 6px; align-content: start; max-height: calc(100vh - 230px); max-height: calc(100dvh - 230px); overflow: auto; padding-right: 4px; }
 #mundi-root .mu-cw-list > .mu-primary { display: flex; gap: 6px; align-items: center; justify-content: center; }
 #mundi-root .mu-cw-row { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; text-align: left; padding: 6px 10px; justify-items: start; }
 #mundi-root .mu-cw-row > b, #mundi-root .mu-cw-row > small { grid-column: 2; }
@@ -947,9 +946,9 @@ body.mundi-open { overflow: hidden; }
 #mundi-root .mu-me-tools button.is-on { border-color: var(--accent); background: var(--bh); }
 #mundi-root .mu-me-tools select { width: auto; }
 #mundi-root .mu-me-zoom { margin-left: auto; display: flex; gap: 4px; }
-#mundi-root .mu-me-stage { overflow: auto; border: 1px solid var(--line); border-radius: var(--ri); background: #0b0f18; max-height: min(64vh, 680px); overscroll-behavior: contain; }
+#mundi-root .mu-me-stage { overflow: auto; border: 1px solid var(--line); border-radius: var(--ri); background: #0b0f18; max-height: min(64vh, 680px); max-height: min(64dvh, 680px); overscroll-behavior: contain; touch-action: pan-x pan-y; }
 #mundi-root .mu-me-stage.is-place, #mundi-root .mu-me-stage.is-link, #mundi-root .mu-me-stage.is-homes { cursor: crosshair; }
-#mundi-root .mu-me-img { position: relative; background-size: 100% 100%; user-select: none; touch-action: none; }
+#mundi-root .mu-me-img { position: relative; background-size: 100% 100%; user-select: none; touch-action: pan-x pan-y; }
 #mundi-root .mu-me-pin { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: grab; z-index: 2; touch-action: none; }
 #mundi-root .mu-me-pin .dot { width: 14px; height: 14px; border-radius: 50%; background: #10162a; border: 3px solid var(--accent); box-shadow: 0 0 0 2px rgba(0, 0, 0, .55); display: grid; place-items: center; }
 #mundi-root .mu-me-pin.is-link .dot { width: 24px; height: 24px; border-radius: 7px; background: var(--accent); color: #fff; border-color: #fff; }
@@ -1327,7 +1326,7 @@ body.mundi-open #toast-container { display: none !important; }
 /* A scenario's floor plan: a blueprint (or the picture of the plan) with the rooms on it */
 #mundi-root .mu-map.is-plan { background: radial-gradient(ellipse at 50% 40%, #13233f 0%, #0a1426 70%); overflow: hidden; }
 #mundi-root .mu-plan-stage { position: absolute; inset: 120px 24px 96px; display: grid; place-items: center; }
-#mundi-root .mu-plan { position: relative; aspect-ratio: var(--r, 1.6); width: min(100%, calc((100vh - 230px) * var(--r, 1.6))); max-height: 100%;
+#mundi-root .mu-plan { position: relative; aspect-ratio: var(--r, 1.6); width: min(100%, calc((100vh - 230px) * var(--r, 1.6))); width: min(100%, calc((100dvh - 230px) * var(--r, 1.6))); max-height: 100%;
     border-radius: 14px; border: 2px solid rgba(160, 200, 255, .45); box-shadow: 0 20px 60px rgba(0, 0, 0, .45), inset 0 0 0 1px rgba(255, 255, 255, .05);
     background-color: #10203a; background-size: cover; background-position: center;
     background-image: linear-gradient(rgba(160, 200, 255, .09) 1px, transparent 1px), linear-gradient(90deg, rgba(160, 200, 255, .09) 1px, transparent 1px); }
@@ -1358,7 +1357,9 @@ body.mundi-open #toast-container { display: none !important; }
 #mundi-root .mu-plan-lost button { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px !important; border-radius: 99px !important; font-size: 12px; }
 #mundi-root .mu-plan-bang { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #e5484d; color: #fff; font-size: 12px; font-weight: 900; line-height: 1; flex: none; }
 #mundi-root[data-mobile] .mu-plan-stage { inset: calc(var(--m-gap, 10px) + 150px) 8px 120px; }
-#mundi-root[data-mobile] .mu-plan { width: min(100%, calc((100vh - 290px) * var(--r, 1.6))); }
+#mundi-root[data-mobile="port"] .mu-plan { width: min(100%, calc((100vh - 290px) * var(--r, 1.6))); width: min(100%, calc((100dvh - 290px) * var(--r, 1.6))); }
+#mundi-root[data-mobile="land"] .mu-plan-stage { padding: 56px 136px 12px 12px; }
+#mundi-root[data-mobile="land"] .mu-plan { width: min(100%, calc((100vh - 110px) * var(--r, 1.6))); width: min(100%, calc((100dvh - 110px) * var(--r, 1.6))); min-width: 260px; }
 
 /* World creator: the house map of a scenario (rooms or floor plan) */
 #mundi-root .mu-pe-wrap { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 10px; height: 100%; min-height: 0; }
@@ -1375,16 +1376,20 @@ body.mundi-open #toast-container { display: none !important; }
 #mundi-root .mu-pe-floors button.is-on { background: var(--accent) !important; color: #fff; }
 #mundi-root .mu-pe-main { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; min-height: 0; }
 #mundi-root .mu-pe-stage { display: grid; place-items: start center; align-content: start; min-height: 0; overflow: auto; padding: 4px; }
-#mundi-root .mu-pe-plan { position: relative; width: 100%; max-width: calc((100vh - 330px) * var(--r, 1.6)); aspect-ratio: var(--r, 1.6); border-radius: 12px; border: 2px solid rgba(160, 200, 255, .45);
+#mundi-root .mu-pe-plan { position: relative; width: 100%; max-width: calc((100vh - 330px) * var(--r, 1.6)); max-width: calc((100dvh - 330px) * var(--r, 1.6)); aspect-ratio: var(--r, 1.6); border-radius: 12px; border: 2px solid rgba(160, 200, 255, .45);
     background-color: #10203a; background-size: cover; background-position: center; user-select: none; touch-action: none;
     background-image: linear-gradient(rgba(160, 200, 255, .1) 1px, transparent 1px), linear-gradient(90deg, rgba(160, 200, 255, .1) 1px, transparent 1px); }
+#mundi-root[data-mobile="land"] .mu-pe-plan { max-width: min(100%, calc((100vh - 110px) * var(--r, 1.6))); max-width: min(100%, calc((100dvh - 110px) * var(--r, 1.6))); min-height: 200px; }
+#mundi-root[data-mobile] .mu-pe-main { grid-template-columns: 1fr; }
 #mundi-root .mu-pe-plan:not(.has-pic) { background-size: 4% 6.4%, 4% 6.4%; }
 #mundi-root .mu-pe-hint { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: rgba(255, 255, 255, .6); pointer-events: none; }
 #mundi-root .mu-pe-room { position: absolute; border: 2px solid rgba(190, 220, 255, .75); border-radius: 6px; background: rgba(40, 80, 140, .45); cursor: move; display: flex; align-items: flex-end; padding: 6px 8px; overflow: hidden; }
 #mundi-root .mu-pe-room.is-bed { background: rgba(120, 70, 150, .42); border-color: rgba(230, 200, 255, .75); }
 #mundi-root .mu-pe-room.is-sel { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent); z-index: 2; }
 #mundi-root .mu-pe-room > b { font-size: 12px; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .8); pointer-events: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#mundi-root .mu-pe-handle { position: absolute; right: 0; bottom: 0; width: 14px; height: 14px; cursor: nwse-resize; background: linear-gradient(135deg, transparent 50%, rgba(255, 255, 255, .85) 50%); border-bottom-right-radius: 4px; }
+#mundi-root .mu-pe-handle { position: absolute; right: 0; bottom: 0; width: 14px; height: 14px; cursor: nwse-resize; background: linear-gradient(135deg, transparent 50%, rgba(255, 255, 255, .85) 50%); border-bottom-right-radius: 4px; touch-action: none; }
+#mundi-root[data-mobile] .mu-pe-handle { width: 20px; height: 20px; }
+#mundi-root[data-mobile] .mu-pe-handle::after { content: ""; position: absolute; inset: -14px; }
 #mundi-root .mu-pe-side { display: grid; align-content: start; gap: 10px; min-height: 0; overflow: auto; }
 #mundi-root .mu-pe-card { display: grid; gap: 8px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: color-mix(in srgb, var(--panel) 92%, transparent); }
 #mundi-root .mu-pe-card.is-sel { border-color: color-mix(in srgb, var(--accent) 60%, transparent); }
@@ -1411,12 +1416,12 @@ body.mundi-open #toast-container { display: none !important; }
 #mundi-root .mu-rooms-head button:not(.mh-mapbtn) { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px !important; font-weight: 700; }
 #mundi-root .mu-plan-out { position: absolute; right: 20px; top: 84px; z-index: 21; display: grid; gap: 8px; justify-items: end; }
 #mundi-root .mu-plan-out > .mh-mapbtn, #mundi-root .mu-rooms-head .mh-mapbtn { height: 48px; border-radius: 16px !important; }
-#mundi-root .mu-outdlg { width: min(1080px, calc(100vw - 32px)); max-height: calc(100vh - 48px); display: grid; gap: 12px; align-content: start; overflow: auto; }
+#mundi-root .mu-outdlg { width: min(1080px, calc(100vw - 32px)); max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); display: grid; gap: 12px; align-content: start; overflow: auto; }
 #mundi-root .mu-outdlg header h3 { display: inline-flex; align-items: center; gap: 8px; }
 #mundi-root .mu-out-people { display: flex; flex-wrap: wrap; gap: 6px; }
 #mundi-root .mu-out-people .mu-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 4px !important; }
 #mundi-root .mu-out-people img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
-#mundi-root .mu-out-bgs { max-height: max(260px, calc(100vh - 470px)); overflow: auto; }
+#mundi-root .mu-out-bgs { max-height: max(260px, calc(100vh - 470px)); max-height: max(260px, calc(100dvh - 470px)); overflow: auto; }
 #mundi-root .mu-out-nobg { display: grid; place-items: center; aspect-ratio: 16 / 9; width: 100%; border-radius: 8px; background: rgba(255, 255, 255, .06); }
 #mundi-root .mu-outback { width: min(420px, calc(100vw - 32px)); position: fixed; left: 50%; top: 50%; translate: -50% -50%; z-index: 60; display: grid; gap: 10px; padding: 20px 22px; }
 #mundi-root .mu-outback h3 { margin: 0; }
@@ -1462,7 +1467,7 @@ body.mundi-open #toast-container { display: none !important; }
 #mundi-root .mu-plan.no-labels .mu-plan-room:hover > b, #mundi-root .mu-plan.no-labels .mu-plan-room.is-you > b { opacity: 1; }
 #mundi-root .mu-rooms-head .mu-row { gap: 8px; }
 /* Home: who lives here */
-#mundi-root .mu-residents { position: fixed; left: 50%; top: 50%; translate: -50% -50%; z-index: 60; width: min(680px, calc(100vw - 32px)); max-height: calc(100vh - 60px); overflow: auto; display: grid; gap: 10px; padding: 18px 20px; }
+#mundi-root .mu-residents { position: fixed; left: 50%; top: 50%; translate: -50% -50%; z-index: 60; width: min(680px, calc(100vw - 32px)); max-height: calc(100vh - 60px); max-height: calc(100dvh - 60px); overflow: auto; display: grid; gap: 10px; padding: 18px 20px; }
 #mundi-root .mu-residents header h3 { margin: 0; display: inline-flex; align-items: center; gap: 8px; }
 #mundi-root .mu-res-list { display: grid; grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1.4fr) auto; column-gap: 10px; row-gap: 8px; align-items: center; }
 /* one grid for every row, so the bedroom boxes line up even where there is no Move out button */
@@ -1647,7 +1652,7 @@ body.mundi-open #toast-container { display: none !important; }
 #mundi-root .mu-swatch, #mundi-root .mu-swatch:hover:not(:disabled) { width: 36px; height: 36px; padding: 0; border-radius: 50%; background: var(--c); border: 3px solid var(--bg2); box-shadow: 0 0 0 1px var(--line); }
 #mundi-root .mu-swatch.is-sel { box-shadow: 0 0 0 3px var(--c); }
 /* the "things to do" panel under the HUD */
-#mundi-root .mu-dock { position: absolute; z-index: 21; top: 84px; bottom: calc(min(44vh, 440px) + 24px); margin: auto 0; height: fit-content; right: 12px; left: auto; width: 280px; max-height: calc(100% - min(44vh, 440px) - 108px); display: grid; grid-template-rows: auto 1fr; overflow: hidden;
+#mundi-root .mu-dock { position: absolute; z-index: 21; top: 84px; bottom: calc(min(44vh, 440px) + 24px); bottom: calc(min(44dvh, 440px) + 24px); margin: auto 0; height: fit-content; right: 12px; left: auto; width: 280px; max-height: calc(100% - min(44vh, 440px) - 108px); max-height: calc(100% - min(44dvh, 440px) - 108px); display: grid; grid-template-rows: auto 1fr; overflow: hidden;
     background: var(--panel); border: 2px solid var(--pe); box-shadow: 0 0 0 1px var(--line), var(--shadow); border-radius: var(--r); }
 #mundi-root .mu-dock-head, #mundi-root .mu-dock-head:hover:not(:disabled) { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; justify-items: start; gap: 0 8px; padding: 10px 12px; border: 0; border-radius: 0; background: none; box-shadow: none; text-align: left; }
 #mundi-root .mu-dock-head b { font-size: 14px; }
@@ -1661,7 +1666,8 @@ body.mundi-open #toast-container { display: none !important; }
 #mundi-root .mu-dock-act.is-work { border-color: var(--accent); }
 #mundi-root.hud-autohide .mu-dock { opacity: .15; transition: opacity .25s; }
 #mundi-root.hud-autohide .mu-dock:hover, #mundi-root.hud-autohide .mu-dock:focus-within { opacity: 1; }
-@media (max-width: 760px) { #mundi-root .mu-dock { top: auto; bottom: 64px; margin: 0; width: calc(100% - 16px); left: 8px; right: auto; max-height: 38vh; } #mundi-root .mu-dock:not(.is-open) { width: auto; } }
+#mundi-root[data-mobile="port"] .mu-dock { top: auto; bottom: 64px; margin: 0; width: calc(100% - 16px); left: 8px; right: auto; max-height: 38vh; max-height: 38dvh; }
+#mundi-root[data-mobile="port"] .mu-dock:not(.is-open) { width: auto; }
 
 /* Mundi's own form controls: not SillyTavern's styling (its sliders, checkboxes and text shadows) */
 #mundi-root, #mundi-root *:not(.mu-native *):not(.mu-native) { text-shadow: none; }
@@ -1782,7 +1788,7 @@ body.mundi-open #toast-container { display: none !important; }
 #mundi-root .mh-menu-pop .mu-ic { width: 18px; height: 18px; opacity: .85; }
 
 /* ----- people with you: left ----- */
-#mundi-root .mh-people { position: absolute; z-index: 19; left: 14px; top: 160px; bottom: calc(min(44vh, 440px) + 24px); margin: auto 0; height: fit-content; max-height: calc(100% - min(44vh, 440px) - 184px);
+#mundi-root .mh-people { position: absolute; z-index: 19; left: 14px; top: 160px; bottom: calc(min(44vh, 440px) + 24px); bottom: calc(min(44dvh, 440px) + 24px); margin: auto 0; height: fit-content; max-height: calc(100% - min(44vh, 440px) - 184px); max-height: calc(100% - min(44dvh, 440px) - 184px);
     overflow: auto; display: grid; gap: 14px; padding: 14px 12px; border-radius: 26px; width: 104px; scrollbar-width: none; }
 #mundi-root .mh-person { display: grid; justify-items: center; gap: 5px; padding: 0; background: none !important; border: 0 !important; box-shadow: none !important; color: var(--hud-fg) !important; }
 #mundi-root .mh-person img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: top; box-shadow: 0 0 0 2px rgba(255, 255, 255, .45), 0 6px 14px rgba(0, 0, 0, .3); transition: box-shadow .15s, transform .15s; }
@@ -1795,7 +1801,7 @@ body.mundi-open #toast-container { display: none !important; }
 #mundi-root .mh-mini.is-time i { background: linear-gradient(90deg, #ff8a8a, #ff4d6d); box-shadow: 0 0 8px #ff4d6d; }
 
 /* ----- things to do: right ----- */
-#mundi-root .mh-acts { position: absolute; z-index: 19; right: 14px; top: 76px; bottom: auto; margin: 0; height: fit-content; max-height: calc(100% - min(44vh, 440px) - 100px);
+#mundi-root .mh-acts { position: absolute; z-index: 19; right: 14px; top: 76px; bottom: auto; margin: 0; height: fit-content; max-height: calc(100% - min(44vh, 440px) - 100px); max-height: calc(100% - min(44dvh, 440px) - 100px);
     width: 300px; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 8px; }
 #mundi-root .mh-acts-head { justify-self: end; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px !important; border-radius: 999px !important; font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--hud-fg) !important; }
 #mundi-root .mh-acts-head .mu-ic { width: 14px; height: 14px; }
@@ -1838,18 +1844,16 @@ body.mundi-open #toast-container { display: none !important; }
     #mundi-root .mh-glass, #mundi-root .mu-dialog, #mundi-root .mu-pcard, #mundi-root .mu-bump, #mundi-root .mu-toast { background: var(--panel) !important; }
 }
 
-/* small screens: you and the clock on top, people and things to do as rows */
-@media (max-width: 760px) {
-    #mundi-root .mh-persona { width: auto; right: 80px; grid-template-columns: 64px 1fr; padding: 8px 10px; }
-    #mundi-root .mh-face { width: 64px; height: 80px; }
-    #mundi-root .mh-clock { top: auto; bottom: calc(38vh + 12px); left: 12px; transform: none; width: 200px; padding-top: 8px; }
-    #mundi-root .mh-time b { font-size: 24px; }
-    #mundi-root .mh-where { display: none; }
-    #mundi-root .mh-people { top: 150px; bottom: auto; width: auto; right: auto; grid-auto-flow: column; padding: 8px; }
-    #mundi-root .mh-person img { width: 48px; height: 48px; }
-    #mundi-root .mh-acts { top: 150px; bottom: auto; width: 230px; max-height: 40vh; }
-    #mundi-root .mh-peek { right: 12px; width: 110px; }
-}
+/* small screens (portrait): you and the clock on top, people and things to do as rows */
+#mundi-root[data-mobile="port"] .mh-persona { width: auto; right: 80px; grid-template-columns: 64px 1fr; padding: 8px 10px; }
+#mundi-root[data-mobile="port"] .mh-face { width: 64px; height: 80px; }
+#mundi-root[data-mobile="port"] .mh-clock { top: auto; bottom: calc(38vh + 12px); bottom: calc(38dvh + 12px); left: 12px; transform: none; width: 200px; padding-top: 8px; }
+#mundi-root[data-mobile="port"] .mh-time b { font-size: 24px; }
+#mundi-root[data-mobile="port"] .mh-where { display: none; }
+#mundi-root[data-mobile="port"] .mh-people { top: 150px; bottom: auto; width: auto; right: auto; grid-auto-flow: column; padding: 8px; }
+#mundi-root[data-mobile="port"] .mh-person img { width: 48px; height: 48px; }
+#mundi-root[data-mobile="port"] .mh-acts { top: 150px; bottom: auto; width: 230px; max-height: 40vh; max-height: 40dvh; }
+#mundi-root[data-mobile="port"] .mh-peek { right: 12px; width: 110px; }
 
 /* ---------- the phone ---------- */
 #mundi-root .mu-phone { border-radius: 46px !important; padding: 10px !important; background: linear-gradient(160deg, #3a4254, #12161f 40%, #0a0d14) !important;
@@ -1930,10 +1934,10 @@ body.mundi-open #toast-container { display: none !important; }
     #mundi-root[data-dialogpos="left"] .mu-dialog { left: 14px; transform: none; width: min(760px, calc(100% - 340px)); }
     #mundi-root[data-dialogpos="left"] .mu-sprites { padding-left: min(760px, 50%); }
 }
-#mundi-root .mu-sprite { height: calc(88% * var(--mu-sprite-size, 1)); transform: translateY(calc(-1 * var(--mu-sprite-y, 0vh))); }
+#mundi-root .mu-sprite { height: calc(88% * var(--mu-sprite-size, 1)); transform: translateY(calc(-1 * var(--mu-sprite-y, 0dvh))); }
 #mundi-root .mu-sprite > img { transform: scaleX(var(--mu-sprite-w, 1)); transform-origin: bottom center; }
 /* card mode: without expression sprites, the character card stands in the scene like a framed portrait */
-#mundi-root.card-mode .mu-sprite .is-avatar { height: 40%; max-height: 40%; aspect-ratio: 2 / 3; border-radius: 22px; margin-bottom: 42vh;
+#mundi-root.card-mode .mu-sprite .is-avatar { height: 40%; max-height: 40%; aspect-ratio: 2 / 3; border-radius: 22px; margin-bottom: 42vh; margin-bottom: 42dvh;
     border: 2px solid rgba(255, 255, 255, .55); box-shadow: 0 0 0 6px rgba(255, 255, 255, .08), 0 20px 50px rgba(0, 0, 0, .55); }
 #mundi-root:not(.card-mode) .mu-sprite .is-avatar { height: 34%; max-height: 34%; border-radius: 50%; aspect-ratio: 1; }
 
@@ -1941,7 +1945,7 @@ body.mundi-open #toast-container { display: none !important; }
 #mundi-root .mu-preview { position: relative; height: 200px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); margin-top: 6px; }
 #mundi-root .mu-preview-bg { position: absolute; inset: 0; background: linear-gradient(160deg, #3b5c86, #1d2a40 60%, #6b4a7a); }
 #mundi-root .mu-preview-sprite { position: absolute; bottom: 30%; left: 50%; width: calc(70px * var(--mu-sprite-w, 1) * var(--mu-sprite-size, 1)); height: calc(130px * var(--mu-sprite-size, 1));
-    transform: translate(-50%, calc(-1 * var(--mu-sprite-y, 0vh) * 0.3)); border-radius: 40px 40px 10px 10px; background: linear-gradient(180deg, #f2c4a8, #c8879a); opacity: .9; }
+    transform: translate(-50%, calc(-1 * var(--mu-sprite-y, 0dvh) * 0.3)); border-radius: 40px 40px 10px 10px; background: linear-gradient(180deg, #f2c4a8, #c8879a); opacity: .9; }
 #mundi-root .mu-preview-dialog { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); width: 70%; padding: 8px 12px; border-radius: 14px; font-size: calc(12px * var(--mu-scene-text, 1));
     background: color-mix(in srgb, #121826 calc(var(--mu-dialog, .8) * 100%), transparent); border: 1px solid rgba(255, 255, 255, .2); color: #fff; }
 #mundi-root[data-dialogpos="left"] .mu-preview-dialog { left: 10px; transform: none; }
@@ -1958,7 +1962,7 @@ body.mundi-open #toast-container { display: none !important; }
 #mundi-root .mu-composer { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
 #mundi-root .mu-composer > .mh-modes { grid-column: 1 / -1; }
 /* SillyTavern's extensions menu, inside Mundi */
-#mundi-root .mh-extmenu { position: absolute; z-index: 30; right: 14px; bottom: calc(min(44vh, 440px) + 24px); width: 300px; max-height: 50vh; overflow: auto; padding: 10px; border-radius: 20px; }
+#mundi-root .mh-extmenu { position: absolute; z-index: 30; right: 14px; bottom: calc(min(44vh, 440px) + 24px); bottom: calc(min(44dvh, 440px) + 24px); width: 300px; max-height: 50vh; max-height: 50dvh; overflow: auto; padding: 10px; border-radius: 20px; }
 #mundi-root .mh-extmenu header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
 #mundi-root .mh-extmenu #extensionsMenu { display: flex !important; flex-direction: column; position: static !important; inset: auto !important; transform: none !important; background: none !important; border: 0 !important; box-shadow: none !important; max-height: none !important; opacity: 1 !important; }
 #mundi-root .mh-extmenu #extensionsMenu > * { cursor: pointer; padding: 6px 8px; border-radius: 10px; }
@@ -2200,7 +2204,7 @@ body.mundi-open #toast-container { display: none !important; }
 #mundi-root .mu-pa-card small { font-size: 11px; opacity: .75; }
 #mundi-root .mu-pa-note { font-size: 12px; margin: 0; }
 #mundi-root .mu-pa-edit { display: grid; gap: 10px; min-height: 0; }
-#mundi-root .mu-pa-pool { display: flex; flex-wrap: wrap; gap: 6px; max-height: 46vh; overflow: auto; }
+#mundi-root .mu-pa-pool { display: flex; flex-wrap: wrap; gap: 6px; max-height: 46vh; max-height: 46dvh; overflow: auto; }
 #mundi-root .mu-pa-pool .mu-chip img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
 /* faces (Here, household, people) keep their own look; the Play as cards are glass */
 #mundi-root .mu-pa-card { background: var(--gb-bg, rgba(255, 255, 255, .08)) !important; border: 1px solid rgba(255, 255, 255, .22) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3) !important; color: var(--hud-fg) !important; }
@@ -2233,7 +2237,7 @@ body.mundi-open #toast-container { display: none !important; }
 
 /* Help (phone app): a window in the middle, topics on the left */
 #mundi-root .mu-help-veil { z-index: 90; }
-#mundi-root .mu-help { width: min(860px, 100%); height: min(640px, calc(100vh - 40px)); grid-template-rows: auto minmax(0, 1fr); }
+#mundi-root .mu-help { width: min(860px, 100%); height: min(640px, calc(100vh - 40px)); height: min(640px, calc(100dvh - 40px)); grid-template-rows: auto minmax(0, 1fr); }
 #mundi-root .mu-help header h3 { margin: 2px 0 0; font-size: 20px; }
 #mundi-root .mu-help-body { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 14px; min-height: 0; }
 #mundi-root .mu-help-nav { display: grid; align-content: start; gap: 4px; overflow: auto; padding-right: 4px; }
@@ -2246,8 +2250,6 @@ body.mundi-open #toast-container { display: none !important; }
 #mundi-root .mu-help-page dl { margin: 0; display: grid; gap: 10px; }
 #mundi-root .mu-help-page dt { font-weight: 800; font-size: 14px; }
 #mundi-root .mu-help-page dd { margin: 2px 0 0; line-height: 1.5; font-size: 13.5px; opacity: .88; }
-@media (max-width: 760px) { #mundi-root .mu-help-body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); } #mundi-root .mu-help-nav { grid-auto-flow: column; overflow-x: auto; } }
-
 /* the picture by the side: no frame, at the left edge, the name right under it, beside the dialogue box */
 #mundi-root .mu-sidepic { left: 6px !important; width: var(--side-w, min(26vw, 440px)) !important; display: flex !important; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 4px; pointer-events: none; }
 #mundi-root .mu-sidepic > * { pointer-events: auto; }
@@ -2255,12 +2257,15 @@ body.mundi-open #toast-container { display: none !important; }
 #mundi-root .mu-sidepic-frame img { width: auto !important; height: auto !important; max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .45)); }
 #mundi-root .mu-sidepic-name { align-self: stretch; text-align: left !important; padding-left: 4px; font-size: 15px; }
 #mundi-root .mu-sidepic-frame { position: relative; }
-#mundi-root .mu-sidepic-frame img { max-height: calc(100vh - 230px); }
+#mundi-root .mu-sidepic-frame img { max-height: calc(100vh - 230px); max-height: calc(100dvh - 230px); }
 #mundi-root .mu-sidepic-frame:hover .mu-sidepic-x { opacity: 1; }
 
 /* Help: wider, about 4:3 */
-#mundi-root .mu-help { width: min(1040px, calc(100vw - 32px)) !important; height: min(780px, calc(100vh - 40px)) !important; }
+#mundi-root .mu-help { width: min(1040px, calc(100vw - 32px)) !important; height: min(780px, calc(100vh - 40px)) !important; height: min(780px, calc(100dvh - 40px)) !important; }
 #mundi-root .mu-help-body { grid-template-columns: 240px minmax(0, 1fr); }
+#mundi-root[data-mobile] .mu-help { width: calc(100% - 16px) !important; height: calc(100% - 16px) !important; max-height: none; }
+#mundi-root[data-mobile] .mu-help-body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+#mundi-root[data-mobile] .mu-help-nav { grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; }
 
 /* map: the place you are in sits under the clock card, not on its bottom strip */
 #mundi-root .mh-where { top: 152px !important; }
@@ -2354,7 +2359,7 @@ body.mundi-open #toast-container { display: none !important; }
 #mundi-root .mu-book {
     /* ink on paper, whatever the theme */
     --fg: #3a2817; --muted: #6e5434; --line: rgba(110, 76, 38, .28); --bg: transparent; --bg2: rgba(255, 248, 228, .55); --panel: transparent;
-    position: relative; width: min(1560px, calc(100vw - 32px), calc((100vh - 40px) * 1.3605)); aspect-ratio: 1800 / 1323;
+    position: relative; width: min(1560px, calc(100vw - 32px), calc((100vh - 40px) * 1.3605)); width: min(1560px, calc(100vw - 32px), calc((100dvh - 40px) * 1.3605)); aspect-ratio: 1800 / 1323;
     background: url("assets/medieval/book-open.webp") center / 100% 100% no-repeat; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .6));
     color: var(--fg); font-family: "EB Garamond", Georgia, serif; font-size: clamp(13px, 1.25vw, 18px);
     perspective: 2200px;
@@ -2447,23 +2452,21 @@ body.mundi-open #toast-container { display: none !important; }
 #mundi-root .mu-bk-flourish { text-align: center; font-size: 2em; color: rgba(139, 46, 31, .55); margin: 10px 0 0; }
 
 /* small screens: one page at a time, the ribbons become a row of tabs */
-@media (max-width: 760px) {
-    #mundi-root .mu-bk-wrap { padding: 0; }
-    #mundi-root .mu-book { position: absolute; inset: 0; width: auto; height: auto; aspect-ratio: auto; background: linear-gradient(180deg, #f6ead0, #e9d5aa); filter: none; display: flex; flex-direction: column; font-size: 15px; }
-    #mundi-root .mu-bk-page { position: static; width: auto; height: auto; flex: 1; padding: 54px 16px 12px; }
-    #mundi-root .mu-bk-page.is-left { display: none; }
-    #mundi-root .mu-book.is-home .mu-bk-page.is-left { display: block; flex: none; padding-bottom: 0; }
-    #mundi-root .mu-book.is-home .mu-bk-page.is-left .mu-bk-h, #mundi-root .mu-book.is-home .mu-bk-toc { display: none; }
-    #mundi-root .mu-book.is-home .mu-bk-page.is-right { padding-top: 0; }
-    #mundi-root .mu-bk-leaf { display: none; }
-    #mundi-root .mu-bk-ribbons { position: static; order: 3; display: flex; overflow-x: auto; gap: 2px; padding: 4px; background: #3a2412; pointer-events: auto; }
-    #mundi-root .mu-bk-ribbon, #mundi-root .mu-bk-ribbon:hover:not(:disabled) { position: relative; top: auto !important; left: auto; width: auto; height: 44px; flex: 1 0 auto; padding: 0 10px; justify-content: center; transform: none; }
-    #mundi-root .mu-bk-ribbon span { display: none; }
-    #mundi-root .mu-bk-ribbon.is-here { background: #8b2e1f !important; border-radius: 6px; }
-    #mundi-root .mu-bk-ribbon.is-here::before { display: none; }
-    #mundi-root .mu-bk-ribbon em { right: 2px; top: 2px; }
-    #mundi-root .mu-bk-close { top: 10px; right: 12px; }
-}
+#mundi-root[data-mobile] .mu-bk-wrap { padding: 0; }
+#mundi-root[data-mobile] .mu-book { position: absolute; inset: 0; width: auto; height: auto; aspect-ratio: auto; background: linear-gradient(180deg, #f6ead0, #e9d5aa); filter: none; display: flex; flex-direction: column; font-size: 15px; }
+#mundi-root[data-mobile] .mu-bk-page { position: static; width: auto; height: auto; flex: 1; padding: 54px 16px 12px; }
+#mundi-root[data-mobile] .mu-bk-page.is-left { display: none; }
+#mundi-root[data-mobile] .mu-book.is-home .mu-bk-page.is-left { display: block; flex: none; padding-bottom: 0; }
+#mundi-root[data-mobile] .mu-book.is-home .mu-bk-page.is-left .mu-bk-h, #mundi-root[data-mobile] .mu-book.is-home .mu-bk-toc { display: none; }
+#mundi-root[data-mobile] .mu-book.is-home .mu-bk-page.is-right { padding-top: 0; }
+#mundi-root[data-mobile] .mu-bk-leaf { display: none; }
+#mundi-root[data-mobile] .mu-bk-ribbons { position: static; order: 3; display: flex; overflow-x: auto; gap: 2px; padding: 4px; background: #3a2412; pointer-events: auto; }
+#mundi-root[data-mobile] .mu-bk-ribbon, #mundi-root[data-mobile] .mu-bk-ribbon:hover:not(:disabled) { position: relative; top: auto !important; left: auto; width: auto; height: 44px; flex: 1 0 auto; padding: 0 10px; justify-content: center; transform: none; clip-path: none; }
+#mundi-root[data-mobile] .mu-bk-ribbon span { display: none; }
+#mundi-root[data-mobile] .mu-bk-ribbon.is-here { background: #8b2e1f !important; border-radius: 6px; }
+#mundi-root[data-mobile] .mu-bk-ribbon.is-here::before { display: none; }
+#mundi-root[data-mobile] .mu-bk-ribbon em { right: 2px; top: 2px; }
+#mundi-root[data-mobile] .mu-bk-close { top: 10px; right: 12px; }
 
 /* wooden buttons keep their gold letters on the page */
 #mundi-root .mu-book .mu-bk-page.is-right button:not(.mu-ibtn):not(.mu-ph-row):not(.mu-ph-chathead):not(.mu-chip):not(.mu-ch-like):not(.mu-ch-post) { color: #f6d98f; text-shadow: 0 1px 0 rgba(0, 0, 0, .45); }
@@ -2477,7 +2480,7 @@ body.mundi-open #toast-container { display: none !important; }
 }
 #mundi-root .mu-bk-ribbon:hover span, #mundi-root .mu-bk-ribbon:focus-visible span { opacity: 1; transform: translate(4px, -50%); }
 #mundi-root .mu-bk-ribbon .mu-ic { width: 1.9em; height: 1.9em; }
-@media (max-width: 760px) { #mundi-root .mu-bk-ribbon span { display: none; } }
+#mundi-root[data-mobile] .mu-bk-ribbon span { display: none; }
 
 /* fields and choices written on the page */
 #mundi-root .mu-book textarea, #mundi-root .mu-book input[type="text"] { background: rgba(255, 250, 236, .85) !important; color: #3a2817 !important; border: 1px solid #b48d52 !important; font-family: inherit; }
@@ -2527,7 +2530,7 @@ body.mundi-open #toast-container { display: none !important; }
 #mundi-root .mu-bk-ribbon:nth-child(8n+7) { --rb: #24665f; } #mundi-root .mu-bk-ribbon:nth-child(8n+8) { --rb: #4b4b55; }
 #mundi-root .mu-bk-ribbon.is-here { width: 6.4%; }
 #mundi-root .mu-bk-ribbon.is-here::before { display: none; }
-@media (max-width: 760px) { #mundi-root .mu-bk-ribbon, #mundi-root .mu-bk-ribbon:hover:not(:disabled) { clip-path: none; width: auto; } }
+#mundi-root[data-mobile] .mu-bk-ribbon, #mundi-root[data-mobile] .mu-bk-ribbon:hover:not(:disabled) { clip-path: none; width: auto; }
 
 /* the page is paper, whatever the phone's theme says (84-hud.css paints every phone screen dark) */
 #mundi-root .mu-book .mu-ph-screen, #mundi-root .mu-book .mu-ph-screen:has(.mu-ph-apps) {
@@ -2764,19 +2767,17 @@ body.mundi-open #toast-container { display: none !important; }
 #mundi-root .mu-pkb-menu button:hover:not([aria-disabled="true"]) { filter: brightness(1.12); transform: translateY(-1px); }
 #mundi-root .mu-pkb-menu button[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
 #mundi-root .mu-pkb-story { position: absolute; right: 12px; top: -34px; padding: 4px 10px !important; font-size: 12px; border-radius: 999px !important; background: rgba(20, 24, 34, .75) !important; color: #fff !important; border: 0 !important; }
-@media (max-width: 760px) {
-    #mundi-root .mu-pkb-veil { padding: 0; }
-    #mundi-root .mu-pkb { height: 100%; border-radius: 0; }
-    #mundi-root .mu-pkb-bottom { grid-template-columns: 1fr; }
-    #mundi-root .mu-pkb-menu { min-width: 0; }
-    #mundi-root .mu-pkb-text { min-height: 70px; font-size: 15px; }
-    #mundi-root .mu-pkb-sprite { width: 72px; height: 72px; } #mundi-root .mu-pkb-sprite > img { width: 62px; height: 62px; } #mundi-root .mu-pkb-sprite > i { font-size: 50px; }
-    #mundi-root .mu-pkb-box, #mundi-root .mu-pkb-box:has(> :nth-child(3)) { grid-template-columns: 1fr; width: 47%; gap: 3px; }
-    #mundi-root .mu-pkb-info, #mundi-root .mu-pkb-box:has(> :nth-child(3)) .mu-pkb-info { padding: 3px 8px 4px; gap: 1px 6px; border-width: 2px !important; }
-    #mundi-root .mu-pkb-info b, #mundi-root .mu-pkb-box:has(> :nth-child(3)) .mu-pkb-info b { font-size: 11.5px; } #mundi-root .mu-pkb-info > small { font-size: 11px; }
-    #mundi-root .mu-pkb-info .mu-pkb-num { font-size: 10px; }
-    #mundi-root .mu-pkb-ground.is-them { top: 18%; } #mundi-root .mu-pkb-ground.is-us { height: 40%; }
-}
+#mundi-root[data-mobile] .mu-pkb-veil { padding: 0; }
+#mundi-root[data-mobile] .mu-pkb { height: 100%; border-radius: 0; overflow: auto; }
+#mundi-root[data-mobile] .mu-pkb-bottom { grid-template-columns: 1fr; }
+#mundi-root[data-mobile] .mu-pkb-menu { min-width: 0; }
+#mundi-root[data-mobile] .mu-pkb-text { min-height: 70px; font-size: 15px; }
+#mundi-root[data-mobile] .mu-pkb-sprite { width: 72px; height: 72px; } #mundi-root[data-mobile] .mu-pkb-sprite > img { width: 62px; height: 62px; } #mundi-root[data-mobile] .mu-pkb-sprite > i { font-size: 50px; }
+#mundi-root[data-mobile] .mu-pkb-box, #mundi-root[data-mobile] .mu-pkb-box:has(> :nth-child(3)) { grid-template-columns: 1fr; width: 47%; gap: 3px; }
+#mundi-root[data-mobile] .mu-pkb-info, #mundi-root[data-mobile] .mu-pkb-box:has(> :nth-child(3)) .mu-pkb-info { padding: 3px 8px 4px; gap: 1px 6px; border-width: 2px !important; }
+#mundi-root[data-mobile] .mu-pkb-info b, #mundi-root[data-mobile] .mu-pkb-box:has(> :nth-child(3)) .mu-pkb-info b { font-size: 11.5px; } #mundi-root[data-mobile] .mu-pkb-info > small { font-size: 11px; }
+#mundi-root[data-mobile] .mu-pkb-info .mu-pkb-num { font-size: 10px; }
+#mundi-root[data-mobile] .mu-pkb-ground.is-them { top: 18%; } #mundi-root[data-mobile] .mu-pkb-ground.is-us { height: 40%; }
 
 /* The 3D die in the corner */
 #mundi-root .mu-dice { position: absolute; z-index: 95; right: 22px; bottom: 120px; display: grid; justify-items: center; gap: 8px; pointer-events: none; perspective: 600px; }
@@ -2882,7 +2883,7 @@ body.mundi-open #toast-container { display: none !important; }
 #mundi-root[data-layout="cards"][data-swap="1"] .mu-line:not(.is-user) { flex-direction: row; }
 #mundi-root[data-layout="cards"][data-swap="1"] .mu-line.is-user { flex-direction: row-reverse; }
 #mundi-root[data-layout="cards"] .mu-line.is-narrator { flex-direction: row; }
-#mundi-root[data-layout="cards"] .mu-dialog { height: min(62vh, 640px); }
+#mundi-root[data-layout="cards"] .mu-dialog { height: min(62vh, 640px); height: min(62dvh, 640px); }
 #mundi-root[data-layout="cards"] .mu-log { gap: 16px; }
 /* the other styles: window colors and swapped sides */
 /* no box around each line: the text sits loose in the dialogue box, in every layout */
@@ -2899,7 +2900,8 @@ body.mundi-open #toast-container { display: none !important; }
 #mundi-root .mu-sidepic:hover .mu-sidepic-x { opacity: 1; }
 #mundi-root .mu-sidepic-name { text-align: center; font-weight: 800; color: #fff; text-shadow: 0 1px 3px #000; }
 @keyframes mu-pop-in { from { opacity: 0; transform: translateX(-12px); } }
-@media (max-width: 760px) { #mundi-root .mu-sidepic { width: calc(100% - 28px); bottom: 50%; } }
+#mundi-root[data-mobile] .mu-sidepic { width: calc(100% - 28px); bottom: 50%; }
+#mundi-root[data-mobile] .mu-sidepic-x { opacity: 1; }
 
 /* the scenario's character card: original resolution, slight rounded corners, zoom under the mouse */
 #mundi-root .mu-sprite .is-avatar { display: block; overflow: hidden; padding: 0; }
@@ -2911,7 +2913,7 @@ body.mundi-open #toast-container { display: none !important; }
 
 /* a picture in focus */
 #mundi-root .mu-focus { position: fixed; inset: 0; z-index: 100000; background: rgba(0, 0, 0, .86); display: grid; place-items: center; overflow: hidden; animation: mu-fade .15s; }
-#mundi-root .mu-focus img { max-width: 96vw; max-height: 94vh; object-fit: contain; cursor: zoom-in; transition: transform .15s ease-out; border-radius: 6px; user-select: none; }
+#mundi-root .mu-focus img { max-width: 96vw; max-height: 94vh; max-height: 94dvh; object-fit: contain; cursor: zoom-in; transition: transform .15s ease-out; border-radius: 6px; user-select: none; }
 #mundi-root .mu-focus-x { position: absolute; top: 16px; right: 16px; width: 42px; height: 42px; padding: 0 !important; border-radius: 50% !important; display: grid; place-items: center; background: rgba(0, 0, 0, .6) !important; color: #fff !important; border: 1px solid rgba(255, 255, 255, .4) !important; }
 #mundi-root .mu-focus-hint { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); color: rgba(255, 255, 255, .6); pointer-events: none; }
 @keyframes mu-fade { from { opacity: 0; } }
@@ -2926,21 +2928,21 @@ body.mundi-open #toast-container { display: none !important; }
 #mundi-root .mu-look-colors .mu-ibtn { margin-left: auto; padding: 2px 6px; }
 #mundi-root .mu-look .mu-row { flex-wrap: wrap; gap: 6px; }
 #mundi-root .mu-look select { min-width: 0; flex: 1; }
-#mundi-root .mh-drawer-look { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, .15); max-height: 56vh; overflow: auto; text-align: left; }
+#mundi-root .mh-drawer-look { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, .15); max-height: 56vh; max-height: 56dvh; overflow: auto; text-align: left; }
 #mundi-root .mh-drawer-look button { width: auto; }
-#mundi-root .mh-lookpop { position: absolute; top: 58px; right: 0; width: min(420px, calc(100vw - 28px)); max-height: 72vh; overflow: auto; padding: 12px 14px; border-radius: 20px; z-index: 40; }
+#mundi-root .mh-lookpop { position: absolute; top: 58px; right: 0; width: min(420px, calc(100vw - 28px)); max-height: 72vh; max-height: 72dvh; overflow: auto; padding: 12px 14px; border-radius: 20px; z-index: 40; }
 #mundi-root .mh-lookpop header { display: flex; align-items: center; justify-content: space-between; }
 #mundi-root .mu-layouts:has(> :nth-child(3)) { grid-template-columns: repeat(3, 1fr); }
 #mundi-root .mu-layout > i.is-cards b { left: 6%; width: 14%; height: 40%; top: 8%; bottom: auto; border-radius: 6px; }
 #mundi-root .mu-layout > i.is-cards s { position: absolute; right: 6%; width: 14%; height: 40%; bottom: 8%; background: var(--accent2, var(--accent)); opacity: .7; border-radius: 6px; }
 #mundi-root .mu-layout > i.is-cards u { left: 24%; right: 24%; top: 12%; bottom: 12%; }
-@media (max-width: 760px) { #mundi-root .mu-layouts:has(> :nth-child(3)) { grid-template-columns: 1fr; } }
+#mundi-root[data-mobile] .mu-layouts:has(> :nth-child(3)) { grid-template-columns: 1fr; }
 
 /* Settings tabs: all the same size, one line each (long names are cut with … and shown whole on hover) */
 #mundi-root .mu-tabs button { height: 40px; min-height: 40px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; text-align: left; line-height: 1; padding-top: 0; padding-bottom: 0; }
 
 /* every SillyTavern extension, in Settings → Add-ons */
-#mundi-root .mu-extlist { display: grid; gap: 6px; margin-top: 8px; max-height: 52vh; overflow: auto; }
+#mundi-root .mu-extlist { display: grid; gap: 6px; margin-top: 8px; max-height: 52vh; max-height: 52dvh; overflow: auto; }
 #mundi-root .mu-extrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line); background: color-mix(in srgb, var(--panel) 70%, transparent); }
 #mundi-root .mu-extrow.is-off { opacity: .62; }
 #mundi-root .mu-extrow span { display: grid; min-width: 0; }
@@ -2976,7 +2978,7 @@ body.mundi-open #toast-container { display: none !important; }
 #mundi-root .mu-castcard { position: relative; }
 #mundi-root .mu-scpick.is-chars { width: min(980px, calc(100% - 32px)); display: grid; grid-template-rows: auto auto minmax(0, 1fr); }
 #mundi-root .mu-scpick.is-chars .mu-cpick { overflow: hidden; grid-template-rows: auto minmax(0, 1fr); }
-#mundi-root .mu-scpick.is-chars .mu-castgrid { overflow: auto; max-height: 56vh; }
+#mundi-root .mu-scpick.is-chars .mu-castgrid { overflow: auto; max-height: 56vh; max-height: 56dvh; }
 /* trackers and status panels from chat-completion presets (HTML, inline styles, details) stay inside the box */
 #mundi-root .mu-line-text div, #mundi-root .mu-line-text section, #mundi-root .mu-line-text table { max-width: 100%; }
 #mundi-root .mu-line-text img:not(.mu-line-img) { max-width: 100%; height: auto; }
@@ -3007,12 +3009,12 @@ body.mundi-open #toast-container { display: none !important; }
 
 /* every Settings tab has the same width (SillyTavern's panels included) */
 #mundi-root .mu-settings > .mu-settings-layout { max-width: 1320px !important; grid-template-columns: 230px minmax(0, 1fr); }
-@media (max-width: 760px) { #mundi-root .mu-settings > .mu-settings-layout { grid-template-columns: 1fr; } }
+#mundi-root[data-mobile] .mu-settings > .mu-settings-layout { grid-template-columns: 1fr; }
 
 /* the scenario's side menu: wider, and its Look settings use the whole height */
 #mundi-root .mh-drawer:has(.mh-drawer-look) { transform: translateX(min(400px, calc(100vw - 80px))); }
 #mundi-root .mh-drawer.is-open:has(.mh-drawer-look) { transform: none; }
-#mundi-root .mh-drawer-panel:has(.mh-drawer-look) { width: min(400px, calc(100vw - 80px)); max-height: calc(100vh - 28px); grid-template-rows: auto repeat(6, auto) minmax(0, 1fr); }
+#mundi-root .mh-drawer-panel:has(.mh-drawer-look) { width: min(400px, calc(100vw - 80px)); max-height: calc(100vh - 28px); max-height: calc(100dvh - 28px); grid-template-rows: auto repeat(6, auto) minmax(0, 1fr); }
 #mundi-root .mh-drawer-panel .mh-drawer-look { max-height: none; min-height: 0; overflow: auto; padding-right: 4px; }
 #mundi-root .mh-drawer-panel:has(.mh-drawer-look) > button { padding: 7px 12px; }
 /* chips and controls inside it look like chips, not like menu lines */
@@ -3097,18 +3099,18 @@ body.mundi-open #toast-container { display: none !important; }
 
 /* scenario: chat lorebook picker */
 #mundi-root .mu-scpick.is-lore { width: min(560px, calc(100% - 32px)); }
-#mundi-root .mu-lorepick { display: grid; gap: 4px; max-height: 50vh; overflow: auto; }
+#mundi-root .mu-lorepick { display: grid; gap: 4px; max-height: 50vh; max-height: 50dvh; overflow: auto; }
 #mundi-root .mu-lorepick button { display: flex; align-items: center; gap: 10px; justify-content: flex-start; text-align: left; padding: 9px 12px; border-radius: 10px; }
 #mundi-root .mu-lorepick button span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #mundi-root .mu-lorepick button.is-on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, transparent); }
 #mundi-root .mh-drawer-panel button span small { display: block; font-size: 11px; color: var(--hud-muted); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 260px; }
 
 /* the dialogue box's own size (apart from the overall scale) */
-#mundi-root .mu-dialog { width: min(calc(980px * var(--mu-dlg-w, 1)), calc(100% - 24px)); height: min(calc(44vh * var(--mu-dlg-h, 1)), calc(440px * var(--mu-dlg-h, 1)), calc(100% - 90px)); }
-#mundi-root[data-layout="cards"] .mu-dialog { height: min(calc(62vh * var(--mu-dlg-h, 1)), calc(640px * var(--mu-dlg-h, 1)), calc(100% - 90px)); }
+#mundi-root .mu-dialog { width: min(calc(980px * var(--mu-dlg-w, 1)), calc(100% - 24px)); height: min(calc(44vh * var(--mu-dlg-h, 1)), calc(440px * var(--mu-dlg-h, 1)), calc(100% - 90px)); height: min(calc(44dvh * var(--mu-dlg-h, 1)), calc(440px * var(--mu-dlg-h, 1)), calc(100% - 90px)); }
+#mundi-root[data-layout="cards"] .mu-dialog { height: min(calc(62vh * var(--mu-dlg-h, 1)), calc(640px * var(--mu-dlg-h, 1)), calc(100% - 90px)); height: min(calc(62dvh * var(--mu-dlg-h, 1)), calc(640px * var(--mu-dlg-h, 1)), calc(100% - 90px)); }
 #mundi-root[data-layout="classic"] .mu-dialog { width: min(calc(760px * var(--mu-dlg-w, 1)), calc(100% - 24px)); top: auto; height: calc((100% - 88px) * min(var(--mu-dlg-h, 1), 1)); }
-@media (min-width: 1100px) { #mundi-root:has(.mu-phone) .mu-dialog { width: min(calc(980px * var(--mu-dlg-w, 1)), calc(100% - 440px)); } }
-@media (max-width: 760px) { #mundi-root .mu-dialog { width: calc(100% - 16px); } }
+@media (min-width: 1100px) { #mundi-root:not([data-mobile]):has(.mu-phone) .mu-dialog { width: min(calc(980px * var(--mu-dlg-w, 1)), calc(100% - 440px)); } }
+#mundi-root[data-mobile="port"] .mu-dialog { width: calc(100% - 16px); }
 
 /* the scenario's side menu fills the whole right side; its buttons keep their size and only Look scrolls */
 #mundi-root .mh-drawer { top: 0 !important; bottom: 0; height: 100%; align-items: stretch !important; }
@@ -3147,7 +3149,7 @@ body.mundi-open #toast-container { display: none !important; }
 #mundi-root .mh-here-p b { position: absolute; left: 50%; top: calc(100% + 6px); transform: translateX(-50%); white-space: nowrap; font-size: 11px; padding: 2px 8px; border-radius: 8px; background: rgba(0, 0, 0, .75); color: #fff; opacity: 0; pointer-events: none; transition: opacity .12s; }
 #mundi-root .mh-here-p:hover b { opacity: 1; }
 @media (max-width: 1100px) { #mundi-root .mh-here { max-width: calc(100% - 28px); top: 166px; } }
-@media (max-width: 760px) { #mundi-root .mh-here { top: 96px; } }
+#mundi-root[data-mobile="port"] .mh-here { top: 96px; }
 /* the person's options open over everything in the scene, the dialogue box included */
 #mundi-root .mu-pcard { z-index: 35 !important; top: 220px !important; }
 
@@ -3185,7 +3187,8 @@ body.mundi-open #toast-container { display: none !important; }
 #mundi-root:has(.mh-clock.is-bar) .mh-here { top: 86px; }
 #mundi-root:has(.mh-clock.is-bar) .mu-pcard { top: 140px !important; }
 @media (max-width: 1100px) { #mundi-root .mh-clock.is-bar { max-width: calc(100% - 28px); top: 132px; left: 50%; } #mundi-root:has(.mh-clock.is-bar) .mh-here { top: 196px; } }
-@media (max-width: 760px) { #mundi-root .mh-clock.is-bar { top: auto; bottom: calc(50vh + 70px); gap: 10px; padding: 6px 12px; } #mundi-root .mh-bar-day { display: none; } }
+#mundi-root[data-mobile] .mh-clock.is-bar { top: auto; bottom: calc(50vh + 70px); bottom: calc(50dvh + 70px); gap: 10px; padding: 6px 12px; }
+#mundi-root[data-mobile] .mh-bar-day { display: none; }
 
 /* saved presets, as cards like the themes */
 #mundi-root .mu-look-themegrid.is-presets { max-height: none; padding: 0; }
@@ -3227,7 +3230,7 @@ body.mundi-open #toast-container { display: none !important; }
 
 /* the end-of-day recap and the work screen */
 #mundi-root .mu-recap-veil { position: fixed; inset: 0; z-index: 65; display: grid; place-items: center; background: rgba(4, 6, 14, .6); padding: 16px; animation: mu-fade .3s; }
-#mundi-root .mu-recap { width: min(560px, 100%); max-height: calc(100vh - 40px); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 14px; padding: 20px 22px; border-radius: 24px; }
+#mundi-root .mu-recap { width: min(560px, 100%); max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 14px; padding: 20px 22px; border-radius: 24px; }
 #mundi-root .mu-recap header small { color: var(--hud-muted); font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; font-size: 12px; }
 #mundi-root .mu-recap header h3 { margin: 2px 0 0; font-size: 22px; }
 #mundi-root .mu-recap-list { display: grid; gap: 12px; overflow: auto; }
@@ -3290,10 +3293,10 @@ body.mundi-open #toast-container { display: none !important; }
 #mundi-root .mu-hh-member img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: top; }
 #mundi-root .mu-hh-member button, #mundi-root .mu-hh > .mu-wc-form > .mu-primary { display: inline-flex; align-items: center; gap: 6px; }
 #mundi-root .mu-hh-pick { width: min(760px, calc(100vw - 32px)); }
-#mundi-root .mu-hh-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; max-height: 60vh; overflow: auto; }
+#mundi-root .mu-hh-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; max-height: 60vh; max-height: 60dvh; overflow: auto; }
 #mundi-root .mu-hh-dest { display: grid; gap: 6px; justify-items: start; justify-content: stretch; align-content: start; text-align: left; padding: 10px 12px; }
 #mundi-root .mu-hh-dest > * { justify-self: start; text-align: left; }
-@media (max-width: 760px) { #mundi-root .mu-hh { grid-template-columns: 1fr; } }
+#mundi-root[data-mobile] .mu-hh { grid-template-columns: 1fr; }
 #mundi-root .mu-conflict { text-align: center; justify-items: center; }
 #mundi-root .mu-conflict > img { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; object-position: top; }
 #mundi-root .mu-conflict h3 { margin: 0; }
@@ -3372,7 +3375,7 @@ body.mundi-open #toast-container { display: none !important; }
 #mundi-root .mu-spin { width: 34px; height: 34px; border-radius: 50%; border: 3px solid color-mix(in srgb, var(--text) 18%, transparent); border-top-color: var(--accent); animation: mu-spin .9s linear infinite; }
 @keyframes mu-spin { to { transform: rotate(360deg); } }
 #mundi-root .mu-recap-diary { display: grid; gap: 6px; }
-#mundi-root .mu-recap-diary blockquote { margin: 0; padding: 8px 12px; border-left: 3px solid var(--accent); font-style: italic; max-height: 30vh; overflow: auto; }
+#mundi-root .mu-recap-diary blockquote { margin: 0; padding: 8px 12px; border-left: 3px solid var(--accent); font-style: italic; max-height: 30vh; max-height: 30dvh; overflow: auto; }
 #mundi-root .mu-tts-diary { justify-self: start; display: inline-flex; align-items: center; gap: 6px; }
 #mundi-root .mu-wc-row.is-you { border: 1px dashed var(--accent); cursor: default; }
 #mundi-root .mu-hh-row.is-mine { border-color: var(--accent2, var(--accent)); }
@@ -3400,7 +3403,7 @@ body.mundi-open #toast-container { display: none !important; }
 #mundi-root .mu-nghome-spot.is-on { background: var(--accent); width: 34px; height: 34px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 40%, transparent); }
 #mundi-root .mu-nghome-pick { display: flex; align-items: center; gap: 6px; }
 #mundi-root .mu-nghome-pick svg { width: 16px; height: 16px; }
-@media (max-width: 760px) { #mundi-root .mu-ngh { grid-template-columns: 1fr; } }
+#mundi-root[data-mobile] .mu-ngh { grid-template-columns: 1fr; }
 #mundi-root .mu-tierbar.is-love { height: 4px; margin-top: 3px; }
 #mundi-root .mh-mini-rel { display: block; width: 100%; }
 #mundi-root .mh-mini-rel .mu-tierbar { height: 4px; margin-top: 2px; }
@@ -3447,8 +3450,9 @@ body.mundi-open #toast-container { display: none !important; }
 #mundi-root .mu-ngrel .mu-ties-add { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
 #mundi-root .mu-ngrel .mu-ties-add select { width: auto; min-width: 120px; flex: 0 1 auto; }
 #mundi-root .mu-ngrel img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; object-position: top; }
+/* removed: the forged medieval HUD was dropped. This file can be deleted. */
 /* ---------- the tour (Stella): the step's element lit, the rest dimmed ---------- */
-#mundi-root .mu-tut { position: fixed; inset: 0; z-index: 200; pointer-events: none; --x: 50vw; --y: 50vh; --w: 0px; --h: 0px; }
+#mundi-root .mu-tut { position: fixed; inset: 0; z-index: 200; pointer-events: none; --x: 50vw; --y: 50vh; --y: 50dvh; --w: 0px; --h: 0px; }
 #mundi-root .mu-tut-shade { position: fixed; background: rgba(4, 8, 18, .62); pointer-events: auto; transition: all .25s ease; }
 #mundi-root .mu-tut-shade.is-all { inset: 0; }
 #mundi-root .mu-tut:not(.has-target) .mu-tut-shade:not(.is-all) { display: none; }
@@ -3485,41 +3489,41 @@ body.mundi-open #toast-container { display: none !important; }
 #mundi-root .mu-tut-welcome .mu-row { gap: 8px; margin-bottom: 8px; }
 #mundi-root .mu-tut-settings { margin-bottom: 18px; }
 #mundi-root .mu-tut-settings .mu-row { gap: 6px; flex-wrap: wrap; }
-@media (max-width: 760px) { #mundi-root .mu-tut-box { grid-template-columns: 80px 1fr; } #mundi-root .mu-tut-box img { width: 90px; height: 140px; } #mundi-root .mu-tut-welcome { grid-template-columns: 1fr; } #mundi-root .mu-tut-welcome-pic { display: none; } }
+#mundi-root[data-mobile="port"] .mu-tut-box { grid-template-columns: 80px 1fr; }
+#mundi-root[data-mobile="port"] .mu-tut-box img { width: 90px; height: 140px; }
+#mundi-root[data-mobile="port"] .mu-tut-welcome { grid-template-columns: 1fr; }
+#mundi-root[data-mobile="port"] .mu-tut-welcome-pic { display: none; }
 /* a phone sideways: a smaller Stella beside the text, and the whole window fits the short screen */
 #mundi-root[data-mobile="land"] .mu-tut-welcome { grid-template-columns: 130px minmax(0, 1fr); align-items: center; max-height: calc(100% - 16px) !important; padding: 14px 18px !important; }
 #mundi-root[data-mobile="land"] .mu-tut-welcome-pic { display: block; width: 140px; max-height: 330px; object-fit: contain; object-position: bottom; margin: -20px 0 -20px -16px; }
 #mundi-root[data-mobile="land"] .mu-tut-welcome h3 { font-size: 20px; }
 #mundi-root[data-mobile="land"] .mu-tut-welcome p { margin-bottom: 8px; line-height: 1.4; }
-#mundi-root[data-mobile="land"] .mu-tut-welcome > :not(img) { max-height: calc(100vh - 60px); overflow: auto; }
-/* removed: the forged medieval HUD was dropped. This file can be deleted. */
-/* Phones and narrow windows */
-@media (max-width: 760px) {
-    #mundi-root .mu-brand { padding: 28px 20px 4px; }
-    #mundi-root .mu-menu-body { padding: 14px 20px; }
-    #mundi-root .mu-menu-foot { padding: 10px 20px 14px; }
-    #mundi-root .mu-menu-shade { background: linear-gradient(180deg, rgba(8, 12, 22, .9), rgba(8, 12, 22, .75)); }
-    #mundi-root .mu-settings-layout { grid-template-columns: 1fr; padding: 12px; }
-    #mundi-root .mu-tabs { grid-auto-flow: column; overflow-x: auto; }
-    #mundi-root .mu-wizard-body { padding: 14px; }
-    #mundi-root .mu-creator { grid-template-columns: 1fr; }
-    #mundi-root .mu-steps { margin-left: 0; width: 100%; }
-    #mundi-root .mu-castgrid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+#mundi-root[data-mobile="land"] .mu-tut-welcome > :not(img) { max-height: calc(100vh - 60px); max-height: calc(100dvh - 60px); overflow: auto; }
+/* Phones & coarse portrait tablets: replaces legacy @media (max-width: 760px) */
+#mundi-root[data-mobile] .mu-brand { padding: 28px 20px 4px; }
+#mundi-root[data-mobile] .mu-menu-body { padding: 14px 20px; }
+#mundi-root[data-mobile] .mu-menu-foot { padding: 10px 20px 14px; }
+#mundi-root[data-mobile] .mu-menu-shade { background: linear-gradient(180deg, rgba(8, 12, 22, .9), rgba(8, 12, 22, .75)); }
+#mundi-root[data-mobile] .mu-settings-layout { grid-template-columns: 1fr; padding: 12px; }
+#mundi-root[data-mobile] .mu-tabs { grid-auto-flow: column; overflow-x: auto; }
+#mundi-root[data-mobile] .mu-wizard-body { padding: 14px; }
+#mundi-root[data-mobile] .mu-creator { grid-template-columns: 1fr; }
+#mundi-root[data-mobile] .mu-steps { margin-left: 0; width: 100%; }
+#mundi-root[data-mobile] .mu-castgrid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
 
-    #mundi-root .mu-top { top: auto; bottom: 8px; left: 8px; right: 8px; transform: none; max-width: none; justify-content: space-between; gap: 8px; }
-    #mundi-root .mu-where { display: none; }
-    #mundi-root .mu-tools button { width: 34px; height: 34px; }
-    #mundi-root .mu-hud { top: 8px; left: 8px; right: 8px; padding: 6px 10px 6px 6px; }
-    #mundi-root .mu-hud-face { width: 40px; height: 40px; }
-    #mundi-root .mu-gauge .ring { width: 26px; height: 26px; }
-    #mundi-root .mu-gauge .ring i { width: 19px; height: 19px; font-size: 11px; }
-    #mundi-root .mu-side { top: auto; left: 8px; right: 8px; bottom: 64px; width: auto; max-height: 42vh; }
-    #mundi-root .mu-zoom { left: auto; right: 8px; top: 78px; bottom: auto; flex-direction: column; }
-    #mundi-root .mu-dialog { bottom: 64px; height: 50vh; width: calc(100% - 16px); }
-    #mundi-root .mu-composer { grid-template-columns: 1fr; }
-    #mundi-root .mu-composer-tools { justify-content: flex-end; }
-    #mundi-root .mu-sprite { height: 70%; }
-}
+#mundi-root[data-mobile="port"] .mu-top { top: auto; bottom: 8px; left: 8px; right: 8px; transform: none; max-width: none; justify-content: space-between; gap: 8px; }
+#mundi-root[data-mobile="port"] .mu-where { display: none; }
+#mundi-root[data-mobile="port"] .mu-tools button { width: 34px; height: 34px; }
+#mundi-root[data-mobile="port"] .mu-hud { top: 8px; left: 8px; right: 8px; padding: 6px 10px 6px 6px; }
+#mundi-root[data-mobile="port"] .mu-hud-face { width: 40px; height: 40px; }
+#mundi-root[data-mobile="port"] .mu-gauge .ring { width: 26px; height: 26px; }
+#mundi-root[data-mobile="port"] .mu-gauge .ring i { width: 19px; height: 19px; font-size: 11px; }
+#mundi-root[data-mobile="port"] .mu-side { top: auto; left: 8px; right: 8px; bottom: 64px; width: auto; max-height: 42vh; max-height: 42dvh; }
+#mundi-root[data-mobile="port"] .mu-zoom { left: auto; right: 8px; top: 78px; bottom: auto; flex-direction: column; }
+#mundi-root[data-mobile="port"] .mu-dialog { bottom: 64px; height: 50vh; height: 50dvh; width: calc(100% - 16px); }
+#mundi-root[data-mobile="port"] .mu-composer { grid-template-columns: 1fr; }
+#mundi-root[data-mobile="port"] .mu-composer-tools { justify-content: flex-end; }
+#mundi-root[data-mobile="port"] .mu-sprite { height: 70%; }
 /* Library lists: rows never grow past the list, and hover/selected stay calm (no theme button gradient or shadow) */
 #mundi-root .mu-lib-list:not(.is-grid) .mu-lib-items { grid-template-columns: minmax(0, 1fr); overflow-x: hidden; }
 #mundi-root .mu-lib-list:not(.is-grid) .mu-lib-item { min-width: 0; width: 100%; max-width: 100%; box-sizing: border-box; transform: none !important; box-shadow: none !important; text-shadow: none; }
@@ -3530,7 +3534,7 @@ body.mundi-open #toast-container { display: none !important; }
 /* SillyTavern's prompt editor (the pencil in AI Response Configuration's prompt list): over Mundi, in the middle */
 body.mundi-open #completion_prompt_manager_popup {
     position: fixed !important; z-index: 9600 !important; inset: 50% auto auto 50% !important; transform: translate(-50%, -50%);
-    width: min(760px, 94vw) !important; min-width: 0 !important; max-width: 94vw !important; height: min(84vh, 820px) !important; max-height: 90vh !important; margin: 0 !important;
+    width: min(760px, 94vw) !important; min-width: 0 !important; max-width: 94vw !important; height: min(84vh, 820px) !important; height: min(84dvh, 820px) !important; max-height: 90vh !important; max-height: 90dvh !important; margin: 0 !important;
     overflow-y: auto !important; border-radius: 16px; box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .55), 0 24px 60px rgba(0, 0, 0, .5) !important;
     background-color: var(--SmartThemeBlurTintColor, rgba(20, 24, 36, .96));
 }
@@ -3611,6 +3615,7 @@ body.mundi-open #completion_prompt_manager_popup {
 #mundi-root .mu-world-edit .mu-ic { width: 17px; height: 17px; }
 #mundi-root .mu-world-edit:hover { background: var(--accent) !important; border-color: #fff !important; transform: scale(1.08); }
 #mundi-root .mu-dlg.mu-leave { width: min(580px, 94vw); } #mundi-root .mu-dlg.mu-leave .mu-dlg-btns { flex-wrap: nowrap; justify-content: flex-end; gap: 8px; }
+#mundi-root[data-mobile] .mu-dlg.mu-leave .mu-dlg-btns { flex-wrap: wrap; }
 
 /* World creator: the actions in a footer at the bottom (like New game), Delete in red */
 #mundi-root .mu-creator-ed .mu-cw-foot { gap: 10px; justify-content: flex-start; }
@@ -3685,16 +3690,16 @@ body.mundi-open #completion_prompt_manager_popup {
 
 /* Sprites: same size whatever the number of people. Each has a slot; with more people the slots come closer and
    overlap (no shrinking). Who spoke last is in front (--z). */
-#mundi-root .mu-sprites { display: block !important; isolation: isolate; padding: 0 !important; --slot: min(34%, calc(66vh * var(--mu-sprite-size, 1))); --edge: 4%; }
+#mundi-root .mu-sprites { display: block !important; isolation: isolate; padding: 0 !important; --slot: min(34%, calc(66dvh * var(--mu-sprite-size, 1))); --edge: 4%; }
 #mundi-root .mu-sprite { position: absolute !important; bottom: 0; max-width: none !important; width: var(--slot); z-index: var(--z, 1);
     --step: min(calc(var(--slot) * .92), calc((100% - 2 * var(--edge) - var(--slot)) / max(1, var(--n) - 1)));
     left: calc(50% + (var(--p, 0) - (var(--n, 1) - 1) / 2) * var(--step)); translate: -50% 0; transition: left .35s ease, translate .35s ease; }
 #mundi-root .mu-sprite > img { width: 100%; height: 100%; object-fit: contain; object-position: bottom center; }
 #mundi-root .mu-sprite.is-menu { z-index: 50 !important; }
-#mundi-root[data-layout="classic"] .mu-sprites { --slot: min(100%, calc(60vh * var(--mu-sprite-size, 1))); --edge: 0%; }
+#mundi-root[data-layout="classic"] .mu-sprites { --slot: min(100%, calc(60dvh * var(--mu-sprite-size, 1))); --edge: 0%; }
 #mundi-root[data-layout="classic"] .mu-sprite { --step: min(calc(var(--slot) * .92), max(18%, calc((100% - var(--slot)) / max(1, var(--ns) - 1))));
     left: calc(50% + (var(--ps, 0) - (var(--ns, 1) - 1) / 2) * var(--step)); }
-#mundi-root[data-mobile] .mu-sprites { --slot: min(60%, 40vh); --edge: 0%; }
+#mundi-root[data-mobile] .mu-sprites { --slot: min(60%, 40dvh); --edge: 0%; }
 /* Scenario rooms: the tile opens its settings, the round button adds/removes it */
 #mundi-root .mu-ng-room em { display: none !important; }
 #mundi-root .mu-ng-room.is-edit { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 55%, transparent), 0 8px 24px rgba(0, 0, 0, .35) !important; }
@@ -3719,9 +3724,9 @@ body.mundi-open #completion_prompt_manager_popup {
 #mundi-root[data-mobile] input, #mundi-root[data-mobile] textarea, #mundi-root[data-mobile] select { font-size: max(16px, 1em); }   /* no zoom-in on focus (iOS) */
 
 /* ---------- row 1: you (left), Work · Map · menu (right) ---------- */
-#mundi-root[data-mobile] .mh-persona { top: var(--m-gap); left: var(--m-gap); right: auto; width: calc(100% - 2 * var(--m-gap) - 108px); max-width: none;
+#mundi-root[data-mobile] .mh-persona { top: var(--m-gap); left: var(--m-gap); right: auto; width: calc(100% - 2 * var(--m-gap) - var(--m-btns, 108px)); max-width: none;
     grid-template-columns: 52px minmax(0, 1fr); gap: 10px; padding: 7px 10px 7px 7px; border-radius: 20px; }
-#mundi-root[data-mobile] .mh-persona:has(~ .mh-corner .mh-mapbtn + .mh-mapbtn) { width: calc(100% - 2 * var(--m-gap) - 160px); }
+#mundi-root[data-mobile] .mh-persona:has(~ .mh-corner .mh-mapbtn + .mh-mapbtn) { width: calc(100% - 2 * var(--m-gap) - var(--m-btns, 160px)); }
 #mundi-root[data-mobile] .mh-face { width: 52px; height: 62px; border-radius: 14px; }
 #mundi-root[data-mobile] .mh-face-swap { width: 20px; height: 20px; right: 3px; bottom: 3px; opacity: 1; }
 #mundi-root[data-mobile] .mh-face-swap .mu-ic { width: 12px !important; height: 12px !important; }
@@ -3750,8 +3755,15 @@ body.mundi-open #completion_prompt_manager_popup {
 #mundi-root[data-mobile] .mh-corner .mh-lookpop { position: fixed; inset: 0; top: 0 !important; right: 0; width: auto !important; max-width: none !important; max-height: none !important; height: 100%; border-radius: 0 !important; z-index: 60; display: grid; grid-template-rows: auto minmax(0, 1fr); }
 #mundi-root[data-mobile] .mh-corner .mh-lookpop > header { padding: 14px 14px 10px; }
 
-/* your household: small faces under your card */
-#mundi-root[data-mobile] .mh-house { top: calc(var(--m-gap) + 84px); left: var(--m-gap); padding: 3px 8px 3px 6px; gap: 4px; }
+/* portrait vertical row cascade: Row 1 (persona+corner) -> Row 2 (clock) -> Row 3 (house+where) -> Row 4 (here+acts) */
+#mundi-root[data-mobile="port"] { --m-r3: 84px; --m-r4: 84px; }
+#mundi-root[data-mobile="port"]:has(.mh-clock) { --m-r3: 138px; --m-r4: 138px; }
+#mundi-root[data-mobile="port"]:has(.mh-clock .mh-clock-needs) { --m-r3: 178px; --m-r4: 178px; }
+#mundi-root[data-mobile="port"]:has(.mh-house, .mh-where) { --m-r4: calc(var(--m-r3) + 46px); }
+
+/* your household: small faces on Row 3 left */
+#mundi-root[data-mobile="port"] .mh-house { top: calc(var(--m-gap) + var(--m-r3)) !important; left: var(--m-gap); padding: 3px 8px 3px 6px; gap: 4px; }
+#mundi-root[data-mobile="land"] .mh-house { top: calc(var(--m-gap) + 84px); left: var(--m-gap); padding: 3px 8px 3px 6px; gap: 4px; }
 #mundi-root[data-mobile] .mh-house-p { width: 28px; height: 28px; }
 #mundi-root[data-mobile] .mh-house-ic .mu-ic { width: 14px; height: 14px; }
 #mundi-root[data-mobile] .mh-house-pop { min-width: 0; width: min(280px, calc(100vw - 32px)); }
@@ -3768,24 +3780,27 @@ body.mundi-open #completion_prompt_manager_popup {
 #mundi-root[data-mobile] .mh-clock.is-bar .mh-bar-sky { flex-direction: row; align-items: center; gap: 4px; }
 #mundi-root[data-mobile] .mh-clock.is-bar .mh-season { display: none; }
 #mundi-root[data-mobile] .mh-clock.is-bar .mh-weather { font-size: 18px; }
-/* on the map: the clock card, small, under your card on the left */
-#mundi-root[data-mobile] .mh-clock:not(.is-bar) { top: calc(var(--m-gap) + 84px); bottom: auto; left: var(--m-gap); transform: none; width: 168px; padding: 8px 12px 0; border-radius: 18px; }
-#mundi-root[data-mobile]:has(.mh-house) .mh-clock:not(.is-bar) { top: calc(var(--m-gap) + 124px); }
+/* on the map: the clock card */
+#mundi-root[data-mobile="land"] .mh-clock:not(.is-bar) { top: calc(var(--m-gap) + 84px); bottom: auto; left: var(--m-gap); transform: none; width: 168px; padding: 8px 12px 0; border-radius: 18px; }
+#mundi-root[data-mobile="land"]:has(.mh-house) .mh-clock:not(.is-bar) { top: calc(var(--m-gap) + 124px); }
 #mundi-root[data-mobile] .mh-clock:not(.is-bar) .mh-time b { font-size: 24px; }
 #mundi-root[data-mobile] .mh-clock:not(.is-bar) .mh-clock-strip { margin-top: 4px; padding: 4px 12px; font-size: 10px; }
 #mundi-root[data-mobile] .mh-clock:not(.is-bar) .mh-weekday { font-size: 13px; }
 
-/* ---------- row 3: who is here (left), Things to do (right) ---------- */
-#mundi-root[data-mobile] .mh-here { top: calc(var(--m-gap) + var(--m-row3, 132px)) !important; left: var(--m-gap); right: auto; transform: none; max-width: calc(100% - 2 * var(--m-gap) - 150px);
+/* ---------- row 3/4: who is here (left), Things to do (right) ---------- */
+#mundi-root[data-mobile] .mh-here { top: calc(var(--m-gap) + var(--m-r4, var(--m-row3, 132px))) !important; left: var(--m-gap); right: auto; transform: none; max-width: calc(100% - 2 * var(--m-gap) - 184px);
     padding: 4px 8px 4px 10px; gap: 5px; overflow-x: auto; overflow-y: visible; scrollbar-width: none; }
 #mundi-root[data-mobile] .mh-here::-webkit-scrollbar { display: none; }
 #mundi-root[data-mobile] .mh-here > small { font-size: 10px; letter-spacing: 1px; margin-right: 2px; }
 #mundi-root[data-mobile] .mh-here-p img { width: 34px; height: 34px; }
 #mundi-root[data-mobile] .mh-here-p b { display: none; }
-#mundi-root[data-mobile] .mh-people { top: calc(var(--m-gap) + var(--m-row3, 132px)); left: var(--m-gap); right: auto; bottom: auto; width: auto; max-width: calc(100% - 2 * var(--m-gap)); grid-auto-flow: column; padding: 6px; gap: 6px; overflow-x: auto; }
+#mundi-root[data-mobile] .mh-people { top: calc(var(--m-gap) + var(--m-r4, var(--m-row3, 132px))); left: var(--m-gap); right: auto; bottom: auto; width: auto; max-width: calc(100% - 2 * var(--m-gap)); grid-auto-flow: column; padding: 6px; gap: 6px; overflow-x: auto; }
 #mundi-root[data-mobile] .mh-here ~ .mh-people { display: none; }   /* in a place, "Here" already shows them */
 
-#mundi-root[data-mobile] .mh-acts { top: calc(var(--m-gap) + var(--m-row3, 132px)); right: var(--m-gap); left: var(--m-gap); width: auto; max-height: calc(100% - var(--m-dlg) - var(--m-gap) * 2 - var(--m-row3, 132px)); pointer-events: none; }
+#mundi-root[data-mobile] .mh-acts { top: calc(var(--m-gap) + var(--m-r4, var(--m-row3, 132px))); right: var(--m-gap); left: var(--m-gap); width: auto; max-height: calc(100% - var(--m-dlg) - var(--m-gap) * 2 - var(--m-r4, var(--m-row3, 132px)) - 44px); pointer-events: none; }
+#mundi-root[data-mobile="port"]:has(.mh-here) .mh-acts:not(.is-closed) { top: calc(var(--m-gap) + var(--m-r4) + 52px); max-height: calc(100% - var(--m-dlg) - var(--m-gap) * 2 - var(--m-r4) - 120px); }
+#mundi-root[data-mobile="land"]:has(.mh-here) .mh-acts:not(.is-closed) { top: calc(var(--m-gap) + var(--m-row3, 132px) + 50px); max-height: calc(100% - var(--m-gap) * 2 - var(--m-row3, 132px) - 96px); }
+#mundi-root[data-mobile] .mh-acts.is-closed { left: auto; width: auto; }
 #mundi-root[data-mobile] .mh-acts > * { pointer-events: auto; }
 #mundi-root[data-mobile] .mh-acts-head { height: 42px; padding: 0 14px !important; font-size: 12px; }
 #mundi-root[data-mobile] .mh-acts-head em { font-style: normal; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; display: grid; place-items: center; font-size: 11px; background: var(--accent); color: var(--aon, #fff); }
@@ -3897,29 +3912,175 @@ body.mundi-open #completion_prompt_manager_popup {
 #mundi-root[data-mobile="land"] .mu-phone { left: 50% !important; box-shadow: -12px 0 40px rgba(0, 0, 0, .5) !important; }
 
 /* ---------- row 1 on a phone: you · the clock card · the buttons (the clock is a card in a place too, not a bar) ---------- */
-#mundi-root[data-mobile] { --m-btns: 108px; --m-clk: 132px; }
+#mundi-root[data-mobile] { --m-btns: 108px; --m-clk: 196px; }
 #mundi-root[data-mobile]:has(.mh-corner .mh-mapbtn + .mh-mapbtn) { --m-btns: 160px; }
-#mundi-root[data-mobile] .mh-persona, #mundi-root[data-mobile] .mh-persona:has(~ .mh-corner .mh-mapbtn + .mh-mapbtn) { width: calc(100% - 3 * var(--m-gap) - var(--m-btns) - var(--m-clk)); }
-#mundi-root[data-mobile="land"] .mh-persona, #mundi-root[data-mobile="land"] .mh-persona:has(~ .mh-corner .mh-mapbtn + .mh-mapbtn) { width: calc(50% - 3 * var(--m-gap) - var(--m-btns) - var(--m-clk)); }
-#mundi-root[data-mobile] .mh-clock:not(.is-bar), #mundi-root[data-mobile]:has(.mh-house) .mh-clock:not(.is-bar) {
-    top: var(--m-gap) !important; bottom: auto !important; left: auto !important; right: calc(var(--m-gap) + var(--m-btns)) !important; transform: none !important;
-    width: var(--m-clk) !important; min-width: 0; height: 76px; padding: 6px 10px 0 !important; border-radius: 20px; display: grid; grid-template-rows: auto auto 1fr; overflow: hidden; }
-#mundi-root[data-mobile="land"] .mh-clock:not(.is-bar) { right: calc(var(--m-half) + var(--m-btns)) !important; }
+#mundi-root[data-mobile="port"] .mh-persona,
+#mundi-root[data-mobile="port"] .mh-persona:has(~ .mh-corner .mh-mapbtn + .mh-mapbtn) { width: calc(100% - 2 * var(--m-gap) - var(--m-btns)); }
+#mundi-root[data-mobile="port"] .mh-clock:not(.is-bar),
+#mundi-root[data-mobile="port"]:has(.mh-house) .mh-clock:not(.is-bar) {
+    top: calc(var(--m-gap) + 84px) !important; bottom: auto !important;
+    left: var(--m-gap) !important; right: var(--m-gap) !important; transform: none !important;
+    width: auto !important; max-width: none !important; min-width: 0; height: auto !important; min-height: 44px;
+    padding: 6px 12px !important; border-radius: 18px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 4px 12px; overflow: hidden;
+}
+#mundi-root[data-mobile="port"] .mh-clock:not(.is-bar) .mh-clock-strip { margin: 0; padding: 2px 8px; border-radius: 10px; font-size: 10px; align-self: center; gap: 8px; }
+#mundi-root[data-mobile="port"] .mh-clock.is-bar {
+    top: calc(var(--m-gap) + 84px) !important; bottom: auto !important;
+    left: var(--m-gap) !important; right: var(--m-gap) !important; transform: none !important;
+    width: auto !important; max-width: none !important; padding: 6px 12px !important; gap: 10px;
+}
+#mundi-root[data-mobile="port"]:has(.mh-clock) { --m-row2: 138px; --m-row3: 184px; }
+#mundi-root[data-mobile="port"]:has(.mh-clock .mh-clock-needs) { --m-row2: 178px; --m-row3: 224px; }
+#mundi-root[data-mobile="port"]:has(.mh-clock):has(.mh-here) { --m-row3: 234px; }
+#mundi-root[data-mobile="port"]:has(.mh-clock) .mh-where { top: calc(var(--m-gap) + var(--m-r3, 138px)) !important; max-width: calc(100% - 2 * var(--m-gap) - 118px); }
+#mundi-root[data-mobile="port"] .mu-mapnav { top: calc((var(--m-gap) + var(--m-r3, 138px) + 46px) * var(--mu-hud, 1)); }
+#mundi-root[data-mobile="port"]:has(.mh-clock) .mh-here { top: calc(var(--m-gap) + var(--m-r4, 184px)) !important; }
+#mundi-root[data-mobile="port"]:has(.mh-clock) .mu-pcard { top: calc(var(--m-gap) + var(--m-r4, 184px) + 54px) !important; }
+#mundi-root[data-mobile="land"] .mh-persona,
+#mundi-root[data-mobile="land"] .mh-persona:has(~ .mh-corner .mh-mapbtn + .mh-mapbtn) { width: calc(50% - 3 * var(--m-gap) - var(--m-btns) - var(--m-clk)); }
+#mundi-root[data-mobile="land"]:has(.mu-map, .mu-plan-stage) .mh-persona,
+#mundi-root[data-mobile="land"]:has(.mu-map, .mu-plan-stage) .mh-persona:has(~ .mh-corner .mh-mapbtn + .mh-mapbtn) { width: calc(100% - 3 * var(--m-gap) - var(--m-btns) - var(--m-clk)); }
+#mundi-root[data-mobile="land"]:has(.mu-map, .mu-plan-stage) .mh-corner { right: var(--m-gap); }
+#mundi-root[data-mobile="land"]:has(.mu-map, .mu-plan-stage) :is(.mh-peek, .mh-bookbtn) { right: var(--m-gap); }
+#mundi-root[data-mobile="land"] .mh-clock:not(.is-bar),
+#mundi-root[data-mobile="land"]:has(.mh-house) .mh-clock:not(.is-bar) {
+    top: var(--m-gap) !important; bottom: auto !important; left: auto !important; right: calc(var(--m-half) + var(--m-btns)) !important; transform: none !important;
+    width: var(--m-clk) !important; min-width: 0; height: 76px; padding: 6px 10px 0 !important; border-radius: 20px; display: grid; grid-template-rows: auto auto 1fr; overflow: hidden;
+}
+#mundi-root[data-mobile="land"]:has(.mu-map, .mu-plan-stage) .mh-clock:not(.is-bar),
+#mundi-root[data-mobile="land"]:has(.mu-map, .mu-plan-stage):has(.mh-house) .mh-clock:not(.is-bar) { right: calc(var(--m-gap) + var(--m-btns)) !important; }
 #mundi-root[data-mobile] .mh-clock:not(.is-bar) .mh-clock-top { gap: 4px; }
-#mundi-root[data-mobile] .mh-clock:not(.is-bar) .mh-time b { font-size: 22px; line-height: 1.05; }
+#mundi-root[data-mobile="land"] .mh-clock:not(.is-bar) .mh-time b { font-size: 22px; line-height: 1.05; }
+#mundi-root[data-mobile="port"] .mh-clock:not(.is-bar) .mh-time b { font-size: 20px; line-height: 1; }
 #mundi-root[data-mobile] .mh-clock:not(.is-bar) .mh-weather { font-size: 20px; }
-#mundi-root[data-mobile] .mh-clock:not(.is-bar) .mh-clock-row { gap: 4px; margin: 0; }
+#mundi-root[data-mobile] .mh-clock:not(.is-bar) .mh-clock-row { gap: 6px; margin: 0; }
 #mundi-root[data-mobile] .mh-clock:not(.is-bar) .mh-weekday { font-size: 11px; letter-spacing: .5px; }
 #mundi-root[data-mobile] .mh-clock:not(.is-bar) .mh-season { display: inline; font-size: 10px; white-space: nowrap; }
-#mundi-root[data-mobile] .mh-clock:not(.is-bar) .mh-clock-strip { margin: 3px -10px 0; padding: 3px 10px; font-size: 9px; align-self: end; }
+#mundi-root[data-mobile="land"] .mh-clock:not(.is-bar) .mh-clock-strip { margin: 3px -10px 0; padding: 3px 10px; font-size: 9px; align-self: end; }
 /* where you are: a small pill on the right, under the clock and the buttons (your household is on the left) */
 #mundi-root[data-mobile] .mh-where { position: absolute; top: calc(var(--m-gap) + 84px) !important; left: auto; right: var(--m-gap); bottom: auto; transform: none; zoom: var(--mu-hud, 1);
     max-width: 58%; display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; font-size: 12px; white-space: nowrap; }
+#mundi-root[data-mobile="port"] .mh-where { top: calc(var(--m-gap) + var(--m-r3, 84px)) !important; max-width: calc(100% - 2 * var(--m-gap) - 118px); }
 #mundi-root[data-mobile] .mh-where span { overflow: hidden; text-overflow: ellipsis; }
 #mundi-root[data-mobile] .mh-where .mu-ic { width: 13px; height: 13px; flex: none; }
 #mundi-root[data-mobile="land"] .mh-where { right: var(--m-half); max-width: 28%; }
-#mundi-root[data-mobile] .mu-tabs:has(> .mu-tabs-st) { flex-wrap: wrap; overflow: visible; row-gap: 8px; }
-#mundi-root[data-mobile] .mu-tabs-st { display: flex; flex: 1 0 100%; gap: 6px; align-items: center; overflow-x: auto; scrollbar-width: none; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, .08); }
+#mundi-root[data-mobile] .mu-settings-layout,
+#mundi-root[data-mobile] .mu-settings > .mu-settings-layout,
+#mundi-root[data-mobile] .mu-cw-layout { grid-template-columns: minmax(0, 1fr); }
+#mundi-root[data-mobile] .mu-tabs { min-width: 0; max-width: 100%; }
+#mundi-root[data-mobile] .mu-tabs:has(> .mu-tabs-st) { flex-wrap: wrap; overflow: hidden; row-gap: 8px; min-width: 0; max-width: 100%; }
+#mundi-root[data-mobile] .mu-tabs-st { display: flex; flex: 1 0 100%; min-width: 0; max-width: 100%; gap: 6px; align-items: center; overflow-x: auto; scrollbar-width: none; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, .08); }
+
+/* Safe areas inside #mundi-main */
+#mundi-root[data-mobile] #mundi-main {
+    top: env(safe-area-inset-top, 0px);
+    right: env(safe-area-inset-right, 0px);
+    bottom: env(safe-area-inset-bottom, 0px);
+    left: env(safe-area-inset-left, 0px);
+}
+
+/* Tablet portrait (761..960px, coarse pointer) */
+#mundi-root[data-mobile="port"][data-tablet="1"] { --m-gap: 12px; --m-dlg: min(42dvh, 420px); }
+
+/* Library landscape width hygiene + World creator & map editor stacking */
+#mundi-root[data-mobile="land"] .mu-lib-body { grid-template-columns: minmax(250px, 280px) minmax(0, 1fr); }
+#mundi-root[data-mobile] .mu-lib-list { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+#mundi-root[data-mobile] .mu-lib-filter { min-width: 0; max-width: 100%; }
+#mundi-root[data-mobile] .mu-lib-tools { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; max-width: 100%; }
+#mundi-root[data-mobile] .mu-lib-searchrow { flex-wrap: wrap; min-width: 0; max-width: 100%; }
+#mundi-root[data-mobile] .mu-lib-searchrow input { min-width: 0; width: 100%; flex: 1 1 80px; }
+#mundi-root[data-mobile] .mu-cw-master,
+#mundi-root[data-mobile] .mu-me,
+#mundi-root[data-mobile] .mu-me-pf { grid-template-columns: minmax(0, 1fr); }
+#mundi-root[data-mobile] .mu-me-maps { grid-row: auto; }
+#mundi-root[data-mobile] .mu-me-side { grid-column: 1; }
+#mundi-root[data-mobile] .mu-cw-list { max-height: 220px; }
+
+/* Home floor plan clearances: stack plan + floor switcher + missing rooms without overlapping */
+#mundi-root[data-mobile] .mu-map.is-plan {
+    overflow-y: auto; overflow-x: hidden;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+}
+#mundi-root[data-mobile="port"] .mu-map.is-plan {
+    padding: calc((var(--m-gap) + var(--m-r3, 178px) + 46px) * var(--mu-hud, 1)) 10px calc(var(--m-gap) + 70px);
+}
+#mundi-root[data-mobile="land"] .mu-map.is-plan {
+    padding: calc((var(--m-gap) + 114px) * var(--mu-hud, 1)) 76px 12px 12px;
+}
+#mundi-root[data-mobile] .mu-plan-stage {
+    position: static !important; inset: auto !important; padding: 0 !important;
+    width: 100%; display: grid; place-items: center; flex: none; touch-action: manipulation;
+}
+#mundi-root[data-mobile="port"] .mu-plan { width: min(100%, calc((100dvh - 340px) * var(--r, 1.6))); min-width: min(100%, 280px); max-height: none; }
+#mundi-root[data-mobile="land"] .mu-plan { width: min(100%, calc((100dvh - 150px) * var(--r, 1.6))); min-width: 260px; max-height: none; }
+#mundi-root[data-mobile] .mu-plan-bar {
+    position: static !important; left: auto; bottom: auto;
+    width: 100%; max-width: 100% !important; display: grid; gap: 8px; justify-items: stretch; flex: none;
+}
+#mundi-root[data-mobile] .mu-plan-floors { padding-top: 28px; gap: 8px; justify-content: center; }
+#mundi-root[data-mobile] .mu-plan-floors button {
+    min-width: 0; flex: 1 1 92px; padding: 10px 12px !important;
+    font-size: 13px !important; letter-spacing: .08em; min-height: 44px;
+}
+#mundi-root[data-mobile] .mu-plan-lost { max-width: 100%; }
+
+/* Soft keyboard open: expand composer/dialog and hide decorative scene HUD */
+#mundi-root[data-mobile][data-kb="1"][data-view="scene"] :is(.mh-people, .mh-acts, .mh-here, .mh-peek, .mh-bookbtn, .mu-dock, .mu-sprites, .mh-clock, .mh-where, .mh-house) {
+    display: none !important;
+}
+#mundi-root[data-mobile="port"][data-kb="1"] .mu-dialog {
+    top: calc((var(--m-gap) + 84px) * var(--mu-hud, 1)) !important; bottom: var(--m-gap) !important; height: auto !important; max-height: none;
+}
+#mundi-root[data-mobile="land"][data-kb="1"] .mu-dialog {
+    left: var(--m-gap) !important; right: var(--m-gap) !important; width: auto !important; top: var(--m-gap) !important; bottom: var(--m-gap) !important; height: auto !important; transform: none; border-radius: 18px !important;
+}
+#mundi-root[data-mobile="land"][data-kb="1"][data-view="scene"] :is(.mh-persona, .mh-corner) {
+    display: none !important;
+}
+
+/* Touch targets (>= 44x44px) and tap-reveal line tools */
+#mundi-root[data-mobile] :is(
+    .mh-menu, .mh-mapbtn, .mh-acts-head, .mh-here-p, .mh-person,
+    .mh-modes button, .mu-composer-tools button, .mu-line-tools button, .mu-swipes button,
+    .mu-tabs button, .mu-lib-searchrow > button, .mu-lib-crumb button, .mu-lib-headbtns .mu-favbtn,
+    .mu-lib-bulk button, .mu-close, .mu-ibtn, .mu-zoom > button
+) { min-width: 44px; min-height: 44px; }
+#mundi-root[data-mobile] .mh-here-p { display: inline-grid; place-items: center; padding: 0 !important; }
+#mundi-root[data-mobile] .mh-modes button { padding: 6px 12px !important; }
+#mundi-root[data-mobile] .mu-line-tools button,
+#mundi-root[data-mobile] .mu-swipes button { padding: 4px 10px; }
+#mundi-root[data-mobile] .mu-chip { min-height: 44px; padding: 6px 12px; }
+#mundi-root[data-mobile] .mu-toast-x { opacity: 1; width: 32px; height: 32px; }
+#mundi-root[data-mobile] .mu-toast-x::after { content: ""; position: absolute; inset: -6px; }
+#mundi-root[data-mobile] .mu-pin {
+    min-width: 44px; min-height: 44px; justify-content: center; align-items: center; overflow: visible;
+}
+#mundi-root[data-mobile] .mu-pin .label {
+    position: absolute; top: calc(50% + 12px); left: 50%; transform: translateX(-50%);
+}
+#mundi-root[data-mobile] .mu-pin .faces {
+    position: absolute; bottom: calc(50% + 10px); left: 50%; transform: translateX(-50%);
+}
+@media (hover: none), (pointer: coarse) {
+    #mundi-root .mu-line-tools { pointer-events: none; }
+    #mundi-root .mu-line:last-child .mu-line-tools,
+    #mundi-root .mu-line:focus-within .mu-line-tools,
+    #mundi-root .mu-line.is-tools .mu-line-tools { opacity: 1; pointer-events: auto; }
+}
+
+/* Library touch drag pill & drop target highlight */
+#mundi-root .mu-touch-drag {
+    position: fixed; z-index: 9999; pointer-events: none;
+    transform: translate(-50%, -135%); padding: 8px 14px; border-radius: 999px;
+    background: var(--accent); color: #04211f; font: 700 13px/1.2 system-ui, sans-serif;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .45); white-space: nowrap;
+}
+#mundi-root [data-drop].is-drop {
+    outline: 2px solid var(--accent); outline-offset: 2px;
+    background: color-mix(in srgb, var(--accent) 24%, transparent) !important;
+}
 #mundi-root[data-mobile] .mu-tabs-st::-webkit-scrollbar { display: none; }
 #mundi-root[data-mobile] .mu-tabs-st > button { flex: none; }
 #mundi-root[data-mobile] .mu-tabs-st > .mu-tabs-group { flex: none; margin: 0 4px 0 2px; }
@@ -4034,7 +4195,8 @@ body.mundi-open #completion_prompt_manager_popup {
     #mundi-root[data-layout="cards"]:not([data-mobile]) .mu-sprite {
         --g: calc(var(--gl) * (1 - var(--side, 0)) + var(--gr) * var(--side, 0));
         width: min(var(--g), calc(60vh * var(--mu-sprite-size, 1)));
-        --step: calc(min(var(--g), calc(60vh * var(--mu-sprite-size, 1))) * .55);
+        width: min(var(--g), calc(60dvh * var(--mu-sprite-size, 1)));
+        --step: calc(min(var(--g), calc(60dvh * var(--mu-sprite-size, 1))) * .55);
         --cx: calc(var(--gl) / 2 * (1 - var(--side, 0)) + (100% - var(--gr) / 2) * var(--side, 0));
         left: calc(var(--cx) + (var(--pk, 0) - (var(--nk, 1) - 1) / 2) * var(--step)); translate: -50% 0; }
     #mundi-root[data-layout="cards"]:not([data-mobile]) .mu-sprite:has(> .is-avatar) { display: none; }
@@ -4047,7 +4209,8 @@ body.mundi-open #completion_prompt_manager_popup {
 }
 #mundi-root:not([data-mobile]) .mu-tut .mu-tut-box img, #mundi-root:not([data-mobile]) .mu-tut .mu-tut-box.is-wide img { width: 220px; height: 330px; margin: -34px 0 -18px -8px; align-self: end; }
 #mundi-root:not([data-mobile]) .mu-tut .mu-tut-talk p { font-size: 16px; line-height: 1.5; }
-@media (max-width: 760px) { #mundi-root .mu-tut-box { grid-template-columns: 96px 1fr; } #mundi-root .mu-tut-box img, #mundi-root .mu-tut-box.is-wide img { width: 110px; height: 165px; margin: -50px 0 -12px -12px; } }
+#mundi-root[data-mobile] .mu-tut-box { grid-template-columns: 96px 1fr; }
+#mundi-root[data-mobile] .mu-tut-box img, #mundi-root[data-mobile] .mu-tut-box.is-wide img { width: 110px; height: 165px; margin: -50px 0 -12px -12px; }
 /* Same place and same size on every step: the box never moves, and the buttons stay at its bottom. */
 #mundi-root:not([data-mobile]) .mu-tut .mu-tut-box, #mundi-root:not([data-mobile]) .mu-tut.box-left .mu-tut-box, #mundi-root:not([data-mobile]) .mu-tut.box-top .mu-tut-box, #mundi-root:not([data-mobile]) .mu-tut:not(.has-target) .mu-tut-box {
     top: calc(50% - 175px); transform: translateX(-50%); height: 350px; min-height: 0; align-items: stretch; animation: none;
@@ -4058,7 +4221,7 @@ body.mundi-open #completion_prompt_manager_popup {
 #mundi-root:not([data-mobile]) .mu-tut .mu-tut-talk > p:first-of-type { flex: 0 1 auto; overflow-y: auto; min-height: 0; }
 #mundi-root:not([data-mobile]) .mu-tut .mu-tut-btns { margin-top: auto; flex-wrap: nowrap; }
 #mundi-root:not([data-mobile]) .mu-tut .mu-tut-btns .mu-primary { min-width: 110px; }
-@media (max-width: 760px) { #mundi-root .mu-tut-talk p { font-size: 16px; } }
+#mundi-root[data-mobile] .mu-tut-talk p { font-size: 16px; }
 #mundi-root:not([data-mobile]) .mu-tut .mu-tut-task { font-size: 15px !important; }
 /* The first time Mundi opens: only the language, before Stella */
 #mundi-root .mu-lang-pick { width: min(440px, 100%); display: grid !important; grid-template-rows: auto !important; gap: 10px; text-align: center; padding: 26px 26px 28px !important; }
