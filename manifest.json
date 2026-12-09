@@ -1,5 +1,5 @@
 {
-    "display_name": "Mundi",
+    "display_name": "Nundi",
     "loading_order": 100,
     "requires": [],
     "optional": [
@@ -11,5 +11,5 @@
     "version": "0.2.1",
     "homePage": "https://github.com/tjalis/Mundi",
     "auto_update": false,
-    "description": "Mundi: an open-world RPG creator for SillyTavern. Worlds with maps, time, routines, needs and a full visual-novel scene, built on SillyTavern's own cards, personas, lorebooks and group chats."
+    "description": "Nundi: an open-world RPG creator for SillyTavern. Worlds with maps, time, routines, needs and a full visual-novel scene, built on SillyTavern's own cards, personas, lorebooks and group chats."
 }

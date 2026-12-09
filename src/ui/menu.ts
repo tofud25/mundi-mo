@@ -116,11 +116,11 @@ export function menuHtml() {
     return `<div class="mu-menu">
         <div class="mu-menu-bg" style="background-image:url('${safeUrl(cover())}')"></div>${slideshow()}
         <div class="mu-menu-shade"></div>
-        <header class="mu-brand"><h1>Mundi</h1><p>Open worlds inside SillyTavern</p></header>
+        <header class="mu-brand"><h1>Nundi</h1><p>Open worlds inside SillyTavern</p></header>
         <div class="mu-menu-body">${tab === 'load' ? loadView() : mainView()}</div>
         <div class="mu-menu-corner">
         </div>
-        <footer class="mu-menu-foot">Mundi ${VERSION.replace(/\.0$/, '')} · Sounds by Kenney (CC0)</footer>
+        <footer class="mu-menu-foot">Nundi ${VERSION.replace(/\.0$/, '')} · Sounds by Kenney (CC0)</footer>
     </div>`;
 }
 
